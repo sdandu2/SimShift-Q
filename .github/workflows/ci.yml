@@ -1,0 +1,63 @@
+
+name: SimShift-Q CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Python 3.12 - Windows
+    runs-on: windows-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-ml.txt
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+          python -m pip install -r requirements-ml.txt
+          python -m pip install -e .
+
+      - name: Run automated tests
+        run: python -m pytest -q tests
+
+      - name: Verify V11 archived results
+        run: python scripts/verify_v11_results.py
+
+      - name: Fresh SeQUeNCe smoke test
+        shell: python
+        run: |
+          from pathlib import Path
+          import yaml
+          from simshift_q.simulation.sequence_runner import run_three_node_pilot
+
+          config = yaml.safe_load(
+              Path("configs/pilot.yaml").read_text()
+          )
+          data, metadata = run_three_node_pilot(config)
+
+          assert len(data) == 50
+          assert metadata["total_delivered_pairs"] >= 0
+
+          print("Fresh simulation completed")
+          print("Bins:", len(data))
+          print("Delivered:", metadata["total_delivered_pairs"])
