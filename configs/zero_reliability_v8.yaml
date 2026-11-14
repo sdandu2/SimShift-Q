@@ -1,0 +1,23 @@
+# Notebook 12: validation-locked causal history gate; frozen transformer, no retraining.
+experiment_prefix: n3_zero_v8
+# First split is for policy selection. The confirmation split is untouched until locked.
+validation:
+  first_seed: 12000
+  n_scenarios: 8
+confirmation:
+  first_seed: 13000
+  n_scenarios: 12
+design_seed: 20261030
+coherence_times_s: [0.001, 0.002, 0.003, 0.005, 0.010, 10.0]
+signaling_delays_ms: [0.1, 0.3, 0.5]
+request_start_ms: [70, 90, 110, 130]
+request_end_ms: [190, 210, 230]
+min_request_duration_ms: 70
+request_memory_size: [3, 4, 5, 6]
+quantum_link_length_km: [1.0, 1.5, 2.0]
+policy_candidates: [none, last_3_active_zeros, last_4_active_zeros, last_6_active_zeros]
+bootstrap:
+  repetitions: 2000
+  seed: 31
+output:
+  dataset_name: dataset_v8_zero_reliability

@@ -1,0 +1,41 @@
+{
+  "experiment_id": "patchtst_v1_seed31_20261030T133146Z",
+  "created_utc": "2026-10-30T13:31:47.306850+00:00",
+  "dataset": "data/processed/dataset_v1",
+  "dataset_manifest_sha256": "20e88b529bfb343d316f82a8b6949af7153471f57d9fcf4ff39120de59ad9b28",
+  "architecture": "Compact target-only PatchTST adaptation, no pretrained weights",
+  "target_column": "new_delivered_pairs",
+  "input_channel_index": 0,
+  "number_of_training_runs": 8,
+  "best_epoch": 14,
+  "epochs_trained": 26,
+  "config": {
+    "dataset": "data/processed/dataset_v1",
+    "target_column": "new_delivered_pairs",
+    "seed": 31,
+    "model": {
+      "patch_length": 4,
+      "patch_stride": 2,
+      "d_model": 32,
+      "n_heads": 4,
+      "n_layers": 2,
+      "d_ff": 64,
+      "dropout": 0.1,
+      "revin": true
+    },
+    "training": {
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "batch_size": 32,
+      "max_epochs": 80,
+      "patience": 12,
+      "moving_average_bins": 4
+    }
+  },
+  "software": {
+    "python": "3.12.10",
+    "torch": "2.15.0+cpu",
+    "numpy": "2.5.4",
+    "pandas": "3.1.0"
+  }
+}

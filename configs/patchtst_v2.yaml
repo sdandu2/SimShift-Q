@@ -1,0 +1,39 @@
+# Controlled Dataset V2 study: original target-only baseline and separate feature-fusion adaptations.
+dataset: data/processed/dataset_v2
+seed: 31
+target_column: new_delivered_pairs
+history_features:
+  - new_delivered_pairs
+  - r1_nonraw_fraction
+  - r2_nonraw_fraction
+  - r3_nonraw_fraction
+  - recent_deliveries_mean_3
+known_future_features:
+  - planned_active
+  - normalized_time_to_start
+  - normalized_time_to_end
+
+model:
+  patch_length: 4
+  patch_stride: 2
+  d_model: 32
+  n_heads: 4
+  n_layers: 2
+  d_ff: 64
+  dropout: 0.1
+  revin: true  # only used in original target-only PatchTST
+training:
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  batch_size: 64
+  max_epochs: 80
+  patience: 12
+  moving_average_bins: 4
+
+# All four fixed variants are trained and selected using validation only.
+# Test and shifted-test results are for final evaluation, not tuning.
+model_variants:
+  - patchtst_target_only
+  - fusion_target_only
+  - fusion_history
+  - fusion_history_schedule

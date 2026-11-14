@@ -1,0 +1,14 @@
+source_config: configs/regime_v10.yaml
+experiment_prefix: n3_final_v11
+source_experiment: null
+test:
+  first_seed: 19000
+  n_scenarios: 20
+  signaling_delays_ms: [0.1, 0.3, 0.5]
+  coherence_times_s: [0.002, 0.003, 0.004, 0.005, 10.0]
+statistics:
+  bootstrap_repetitions: 2000
+  bootstrap_seed: 31
+output:
+  dataset_name: dataset_v11_final_robustness
+  experiment_prefix: final_robustness_v11

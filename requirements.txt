@@ -1,0 +1,13 @@
+# Developer and notebook dependencies (version inventory in docs/environment_inventory.txt).
+# Install requirements-ml.txt additionally for the full simulator/transformer workflow.
+numpy
+pandas
+scipy
+matplotlib
+scikit-learn
+PyYAML
+tqdm
+joblib
+pytest
+jupyterlab
+ipykernel

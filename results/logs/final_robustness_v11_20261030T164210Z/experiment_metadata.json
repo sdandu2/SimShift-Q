@@ -1,0 +1,47 @@
+{
+  "experiment_id": "final_robustness_v11_20261030T164210Z",
+  "source_coherence_experiment": "coherence_aware_v9_seed31_20261030T161143Z",
+  "source_conditional_experiment": "regime_v10_20261030T162651Z",
+  "source_artifact_sha256": {
+    "coherence_aware.pt": "b07d8380e8e8a68e04800e0fb9576cfa45c09b3b709f3f42582a82e88740ee70",
+    "conditional_patchtst.pt": "6a04750cdfba212a7cb662c961b0fd8a0b72f14bf1ca54eee0c35989e466a39e",
+    "configuration_only_classifier.joblib": "8e565f2eae4f27ed4c9d8e0656ca98ac6eac229aea6876579759f8912a833c7e"
+  },
+  "scaler_sha256": "261153b90c547382d92ac5e4c7b8eb45879a27a752d3eb8848c0886dec311b61",
+  "config": {
+    "source_config": "configs/regime_v10.yaml",
+    "experiment_prefix": "n3_final_v11",
+    "source_experiment": null,
+    "test": {
+      "first_seed": 19000,
+      "n_scenarios": 20,
+      "signaling_delays_ms": [
+        0.1,
+        0.3,
+        0.5
+      ],
+      "coherence_times_s": [
+        0.002,
+        0.003,
+        0.004,
+        0.005,
+        10.0
+      ]
+    },
+    "statistics": {
+      "bootstrap_repetitions": 2000,
+      "bootstrap_seed": 31
+    },
+    "output": {
+      "dataset_name": "dataset_v11_final_robustness",
+      "experiment_prefix": "final_robustness_v11"
+    }
+  },
+  "simulator_versions": [
+    "1.3.1"
+  ],
+  "test_scenarios": 20,
+  "test_runs": 300,
+  "selection": "prespecified comparison; no retraining or test-driven hyperparameter selection",
+  "statistics": "bootstrap resampling scenario seeds, matched conditions retained"
+}

@@ -1,0 +1,14 @@
+{
+  "experiment_id": "zero_v8_20261030T155313Z",
+  "frozen_source": "physical_balancing_v4_seed31_20261030T145505Z",
+  "frozen_checkpoint_sha256": "f82880ea5f84946efbc8ef9e9c707d94b931a86afb54938e56ce16c35e26561a",
+  "frozen_scaler_sha256": "28c033c0ac18cc321096f79428e4ea178e30d957a1d8cb725996b83adcd258db",
+  "history_policy_lock": "results/locks/zero_reliability_v8_physical_balancing_v4_seed31_20261030T145505Z.json",
+  "history_policy_lock_sha256": "9ee34a2787ef7883a42e9654ce54285b7fd68624227ddf650b5a2d60537581b9",
+  "selected_history_policy": "last_3_active_zeros",
+  "validation_manifest_sha256": "ffaa39fb03f4cdffbfa7b58910243c1d0ca15c97df70821aeca00827b400dd47",
+  "confirmation_manifest_sha256": "afa39f3906df99d8b70656e540570f12acb78e9b30618c995e6951708179607e",
+  "confirmation_runs": 216,
+  "evaluated_only_after_policy_lock": true,
+  "evidence": "SeQUeNCe simulator parameter-shift results, not hardware or cross-simulator transfer"
+}

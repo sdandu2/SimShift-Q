@@ -1,0 +1,17 @@
+{
+  "experiment_id": "memory_v7_20261030T153704Z",
+  "phase": "exploratory sweep",
+  "source_selection_lock": "results/locks/confirmation_v5_physical_balancing_v4_seed31_20261030T145505Z.json",
+  "source_lock_sha256": "3cf084e43c08e84ec911e1886821839617344067b4e1453968315e0b85577673",
+  "checkpoint_sha256": "f82880ea5f84946efbc8ef9e9c707d94b931a86afb54938e56ce16c35e26561a",
+  "scaler_sha256": "28c033c0ac18cc321096f79428e4ea178e30d957a1d8cb725996b83adcd258db",
+  "sweep_protocol": "results/locks/memory_v7_physical_balancing_v4_seed31_20261030T145505Z.json",
+  "sweep_protocol_sha256": "1002ddb6204f826d06512aaa55e097dc4677f2135c5133285d992b40cc7674c5",
+  "manifest_sha256": "09a2d28553955a5a21b48012021ac99f216f9dd3168d315e09d089ba21825570",
+  "n_runs": 168,
+  "n_scenarios": 8,
+  "zero_detector": {
+    "consecutive_active_zero_bins": 4
+  },
+  "inference": "SeQUeNCe parameter sensitivity, not inter-simulator transfer or a validated threshold"
+}

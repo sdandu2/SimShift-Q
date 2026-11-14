@@ -1,0 +1,198 @@
+{
+  "experiment_id": "coherence_aware_v9_seed31_20261030T161143Z",
+  "configuration": {
+    "base_config": "configs/pilot.yaml",
+    "experiment_prefix": "n3_coherence_v9",
+    "scenario_design": {
+      "design_seed": 20261030,
+      "request_start_ms": [
+        70,
+        90,
+        110,
+        130
+      ],
+      "request_end_ms": [
+        190,
+        210,
+        230
+      ],
+      "min_request_duration_ms": 70,
+      "request_memory_size": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "quantum_link_length_km": [
+        1.0,
+        1.5,
+        2.0
+      ]
+    },
+    "splits": {
+      "train": {
+        "first_seed": 14000,
+        "n_scenarios": 4,
+        "signaling_delays_ms": [
+          0.1,
+          0.2,
+          0.4
+        ],
+        "coherence_times_s": [
+          0.001,
+          0.003,
+          0.01,
+          10.0
+        ]
+      },
+      "validation": {
+        "first_seed": 15000,
+        "n_scenarios": 2,
+        "signaling_delays_ms": [
+          0.1,
+          0.2,
+          0.4
+        ],
+        "coherence_times_s": [
+          0.001,
+          0.003,
+          0.01,
+          10.0
+        ]
+      },
+      "test": {
+        "first_seed": 16000,
+        "n_scenarios": 4,
+        "signaling_delays_ms": [
+          0.1,
+          0.3,
+          0.5
+        ],
+        "coherence_times_s": [
+          0.001,
+          0.002,
+          0.004,
+          0.007,
+          0.01,
+          10.0
+        ]
+      }
+    },
+    "forecasting": {
+      "input_columns": [
+        "new_delivered_pairs",
+        "r1_nonraw_fraction",
+        "r2_nonraw_fraction",
+        "r3_nonraw_fraction",
+        "scheduled_request_active",
+        "ms_until_request_start",
+        "ms_until_request_end",
+        "request_memory_size_known",
+        "quantum_link_length_km_known",
+        "recent_deliveries_mean_3",
+        "classical_delay_ms_known",
+        "log10_coherence_ms_known"
+      ],
+      "history_features": [
+        "new_delivered_pairs",
+        "r1_nonraw_fraction",
+        "r2_nonraw_fraction",
+        "r3_nonraw_fraction",
+        "recent_deliveries_mean_3",
+        "classical_delay_ms_known"
+      ],
+      "coherence_feature": "log10_coherence_ms_known",
+      "target_column": "new_delivered_pairs",
+      "lookback_bins": 16,
+      "horizon_bins": 5,
+      "stride_bins": 1
+    },
+    "model": {
+      "patch_length": 4,
+      "patch_stride": 2,
+      "d_model": 32,
+      "n_heads": 4,
+      "n_layers": 2,
+      "d_ff": 64,
+      "dropout": 0.1
+    },
+    "training": {
+      "seed": 31,
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "batch_size": 64,
+      "max_epochs": 70,
+      "patience": 12,
+      "moving_average_bins": 4,
+      "nearest_condition_neighbors": 4
+    },
+    "output": {
+      "dataset_name": "dataset_v9_coherence_aware",
+      "experiment_prefix": "coherence_aware_v9"
+    }
+  },
+  "train_manifest": "data/processed/dataset_v9_coherence_aware/train_run_manifest.csv",
+  "validation_manifest": "data/processed/dataset_v9_coherence_aware/validation_run_manifest.csv",
+  "test_manifest": "data/processed/dataset_v9_coherence_aware/test_run_manifest.csv",
+  "selected_validation_epochs": {
+    "history_only": 62,
+    "coherence_aware": 60
+  },
+  "scaler": {
+    "input_columns": [
+      "new_delivered_pairs",
+      "r1_nonraw_fraction",
+      "r2_nonraw_fraction",
+      "r3_nonraw_fraction",
+      "scheduled_request_active",
+      "ms_until_request_start",
+      "ms_until_request_end",
+      "request_memory_size_known",
+      "quantum_link_length_km_known",
+      "recent_deliveries_mean_3",
+      "classical_delay_ms_known",
+      "log10_coherence_ms_known"
+    ],
+    "target_column": "new_delivered_pairs",
+    "feature_mean": [
+      2.2225,
+      0.25,
+      0.25,
+      0.25,
+      0.44,
+      21.550000000019995,
+      90.85000000002,
+      4.75,
+      1.125,
+      2.2224999973053747,
+      0.23333333333333334,
+      1.369280315925
+    ],
+    "feature_std": [
+      3.9320894042904633,
+      0.2968585521759479,
+      0.2968585521759479,
+      0.2968585521759479,
+      0.49638694583963433,
+      32.95978610366181,
+      69.0617658331755,
+      1.0897247358851685,
+      0.21650635094610965,
+      3.7750439295802005,
+      0.12472191289246473,
+      1.559481513673376
+    ],
+    "target_mean": 2.2225,
+    "target_std": 3.9320894042904633,
+    "fit_split": "train",
+    "lookback_bins": 16,
+    "horizon_bins": 5,
+    "stride_bins": 1
+  },
+  "model_names": [
+    "history_only",
+    "coherence_aware"
+  ],
+  "train_only_condition_baseline": true,
+  "reminder": "SeQUeNCe parameter shifts only; test conditions are exploratory"
+}

@@ -1,0 +1,176 @@
+{
+  "experiment_id": "physical_balancing_v4_seed31_20261030T145505Z",
+  "dataset_name": "dataset_v4",
+  "manifest_sha256": "7c96969daedfc93b8f5730af5e72aab4cd58a218e4c2af0f8a302750f5c2857d",
+  "config": {
+    "base_config": "configs/pilot.yaml",
+    "experiment_prefix": "n3_physical_v4",
+    "training_delays_ms": [
+      0.1,
+      0.2,
+      0.4
+    ],
+    "validation_delays_ms": [
+      0.1,
+      0.2,
+      0.4
+    ],
+    "test_delays_ms": [
+      0.1,
+      0.3,
+      0.5
+    ],
+    "splits": {
+      "train": {
+        "first_seed": 6000,
+        "n_runs": 36
+      },
+      "validation": {
+        "first_seed": 6500,
+        "n_runs": 8
+      },
+      "test": {
+        "first_seed": 7000,
+        "n_runs": 12
+      }
+    },
+    "scenario_design": {
+      "design_seed": 20261030,
+      "request_start_ms": [
+        70,
+        90,
+        110,
+        130
+      ],
+      "request_end_ms": [
+        190,
+        210,
+        230
+      ],
+      "min_request_duration_ms": 70,
+      "request_memory_size": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "quantum_link_length_km": [
+        1.0,
+        1.5,
+        2.0
+      ]
+    },
+    "forecasting": {
+      "input_columns": [
+        "new_delivered_pairs",
+        "r1_nonraw_fraction",
+        "r2_nonraw_fraction",
+        "r3_nonraw_fraction",
+        "scheduled_request_active",
+        "ms_until_request_start",
+        "ms_until_request_end",
+        "request_memory_size_known",
+        "quantum_link_length_km_known",
+        "recent_deliveries_mean_3",
+        "classical_delay_ms_known"
+      ],
+      "history_features": [
+        "new_delivered_pairs",
+        "r1_nonraw_fraction",
+        "r2_nonraw_fraction",
+        "r3_nonraw_fraction",
+        "recent_deliveries_mean_3",
+        "classical_delay_ms_known"
+      ],
+      "target_column": "new_delivered_pairs",
+      "lookback_bins": 16,
+      "horizon_bins": 5,
+      "stride_bins": 1
+    },
+    "model": {
+      "patch_length": 4,
+      "patch_stride": 2,
+      "d_model": 32,
+      "n_heads": 4,
+      "n_layers": 2,
+      "d_ff": 64,
+      "dropout": 0.1
+    },
+    "training": {
+      "seed": 31,
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "batch_size": 64,
+      "max_epochs": 80,
+      "patience": 12,
+      "moving_average_bins": 4,
+      "reference_weight": 2.0,
+      "other_delay_weight": 1.0
+    },
+    "output": {
+      "dataset_name": "dataset_v4",
+      "experiment_prefix": "physical_balancing_v4"
+    }
+  },
+  "seed": 31,
+  "validation_selection": "same 2:1:1 reference-emphasized validation MSE for all variants",
+  "test_policy": "fresh independent scenario seeds; untouched until after checkpoints selected",
+  "scaler": {
+    "input_columns": [
+      "new_delivered_pairs",
+      "r1_nonraw_fraction",
+      "r2_nonraw_fraction",
+      "r3_nonraw_fraction",
+      "scheduled_request_active",
+      "ms_until_request_start",
+      "ms_until_request_end",
+      "request_memory_size_known",
+      "quantum_link_length_km_known",
+      "recent_deliveries_mean_3",
+      "classical_delay_ms_known"
+    ],
+    "target_column": "new_delivered_pairs",
+    "feature_mean": [
+      2.846111111111111,
+      0.2569444444444444,
+      0.2569444444444444,
+      0.2569444444444444,
+      0.4577777777777778,
+      19.522222222242224,
+      89.35555555557556,
+      4.527777777777778,
+      1.5277777777777777,
+      2.84611111147,
+      0.23333333333333334
+    ],
+    "feature_std": [
+      4.287603110375163,
+      0.2960158539714877,
+      0.2960158539714877,
+      0.2960158539714877,
+      0.49821409449213433,
+      31.546166443534304,
+      68.59159506511475,
+      1.1422713997195606,
+      0.38987969021161667,
+      4.093757332372268,
+      0.12472191289246473
+    ],
+    "target_mean": 2.846111111111111,
+    "target_std": 4.287603110375163,
+    "fit_split": "train",
+    "lookback_bins": 16,
+    "horizon_bins": 5,
+    "stride_bins": 1,
+    "x_shape": "[examples, lookback_bins, input_channels]",
+    "y_shape": "[examples, horizon_bins]",
+    "note": "Targets normalized with train-only statistics; inverse: y_raw=y_norm*target_std+target_mean"
+  },
+  "train_only_schedule_baseline_fallback": 6.217233009708738,
+  "python_version": "3.12.10",
+  "torch_version": "2.15.0+cpu",
+  "simulator_versions": [
+    "1.3.1"
+  ],
+  "warning": "Do not treat overlapping windows as independent replicates"
+}

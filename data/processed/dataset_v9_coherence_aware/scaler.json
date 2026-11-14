@@ -1,0 +1,51 @@
+{
+  "input_columns": [
+    "new_delivered_pairs",
+    "r1_nonraw_fraction",
+    "r2_nonraw_fraction",
+    "r3_nonraw_fraction",
+    "scheduled_request_active",
+    "ms_until_request_start",
+    "ms_until_request_end",
+    "request_memory_size_known",
+    "quantum_link_length_km_known",
+    "recent_deliveries_mean_3",
+    "classical_delay_ms_known",
+    "log10_coherence_ms_known"
+  ],
+  "target_column": "new_delivered_pairs",
+  "feature_mean": [
+    2.2225,
+    0.25,
+    0.25,
+    0.25,
+    0.44,
+    21.550000000019995,
+    90.85000000002,
+    4.75,
+    1.125,
+    2.2224999973053747,
+    0.23333333333333334,
+    1.369280315925
+  ],
+  "feature_std": [
+    3.9320894042904633,
+    0.2968585521759479,
+    0.2968585521759479,
+    0.2968585521759479,
+    0.49638694583963433,
+    32.95978610366181,
+    69.0617658331755,
+    1.0897247358851685,
+    0.21650635094610965,
+    3.7750439295802005,
+    0.12472191289246473,
+    1.559481513673376
+  ],
+  "target_mean": 2.2225,
+  "target_std": 3.9320894042904633,
+  "fit_split": "train",
+  "lookback_bins": 16,
+  "horizon_bins": 5,
+  "stride_bins": 1
+}

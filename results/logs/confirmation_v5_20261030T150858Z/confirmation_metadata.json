@@ -1,0 +1,18 @@
+{
+  "confirmation_id": "confirmation_v5_20261030T150858Z",
+  "source_experiment": "physical_balancing_v4_seed31_20261030T145505Z",
+  "lock_path": "results/locks/confirmation_v5_physical_balancing_v4_seed31_20261030T145505Z.json",
+  "lock_sha256": "3cf084e43c08e84ec911e1886821839617344067b4e1453968315e0b85577673",
+  "test_manifest_path": "data/processed/dataset_v5_confirmation/run_manifest.csv",
+  "test_manifest_sha256": "aee62f2a93aa77c254308bd34b8ecc23324ac473cb5e0754d55445a330ca18d0",
+  "selected_model": "uniform__softplus",
+  "selected_policy": "schedule_gate",
+  "normalizer": "exact original dataset_v4 scaler, fitted on train only",
+  "bootstrap_unit": "scenario seed with all three matched delays",
+  "simulator_versions": [
+    "1.3.1"
+  ],
+  "python": "3.12.10",
+  "pytorch": "2.15.0+cpu",
+  "interpretation": "fresh seeds, exploratory delay conditions used in earlier notebooks"
+}

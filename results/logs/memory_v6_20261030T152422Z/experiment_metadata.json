@@ -1,0 +1,14 @@
+{
+  "experiment_id": "memory_v6_20261030T152422Z",
+  "source_selection_lock": "results/locks/confirmation_v5_physical_balancing_v4_seed31_20261030T145505Z.json",
+  "source_lock_sha256": "3cf084e43c08e84ec911e1886821839617344067b4e1453968315e0b85577673",
+  "frozen_checkpoint_sha256": "f82880ea5f84946efbc8ef9e9c707d94b931a86afb54938e56ce16c35e26561a",
+  "frozen_scaler_sha256": "28c033c0ac18cc321096f79428e4ea178e30d957a1d8cb725996b83adcd258db",
+  "evaluation_lock": "results/locks/memory_v6_physical_balancing_v4_seed31_20261030T145505Z.json",
+  "evaluation_lock_sha256": "4e9b887d20200d7b9e511d11d0ec6287e4d719a7ddc057275715886e89e903ea",
+  "test_manifest_sha256": "23e3e64c7a27676839440cd58d3508369463abc1227f0b7395682e8771777908",
+  "pilot_manifest_sha256": "66bb9bb9dfb41dfbf6adbec8314d971dbab5cc34c139a43ea8cb574cd46a96fb",
+  "n_test_runs": 108,
+  "n_test_seeds": 12,
+  "interpretation": "Memory-coherence parameter shift within SeQUeNCe; NOT cross-simulator transfer"
+}

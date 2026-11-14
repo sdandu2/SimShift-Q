@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use SimShift-Q, please cite this research manuscript and the underlying SeQUeNCe/PatchTST papers."
+title: "SimShift-Q: Forecast Reliability Under Signaling-Delay and Quantum-Memory Shifts"
+authors:
+  - family-names: Dandu
+    given-names: Sudhamshu
+version: 0.1.0
+date-released: 2026-11-14
+type: software

@@ -1,0 +1,45 @@
+# Python, packaging and test caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+
+# Jupyter, IDE, OS
+.ipynb_checkpoints/
+.vscode/settings.local.json
+.DS_Store
+Thumbs.db
+
+# Local secrets and overrides
+.env
+.env.*
+!*.example
+*.pem
+*.key
+configs/*local*.yaml
+
+# Generated traces; only the small frozen V9 metadata is tracked
+/data/raw/
+/data/processed/**
+!/data/processed/
+!/data/processed/dataset_v9_coherence_aware/
+!/data/processed/dataset_v9_coherence_aware/scaler.json
+!/data/processed/dataset_v9_coherence_aware/train_run_manifest.csv
+!/data/processed/dataset_v9_coherence_aware/validation_run_manifest.csv
+!/data/processed/dataset_v9_coherence_aware/test_run_manifest.csv
+
+# Historical generated metric outputs. V11 results are deliberately tracked.
+/results/metrics/**
+!/results/metrics/
+!/results/metrics/final_robustness_v11_20261030T164210Z/
+!/results/metrics/final_robustness_v11_20261030T164210Z/**
+/results/diagnostics/
+/results/locks/
+
+# Release archives should be GitHub Release assets, not repository history
+*.zip

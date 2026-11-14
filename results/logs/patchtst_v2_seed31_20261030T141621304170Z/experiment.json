@@ -1,0 +1,66 @@
+{
+  "experiment_id": "patchtst_v2_seed31_20261030T141621304170Z",
+  "created_utc": "2026-10-30T14:16:22.286743+00:00",
+  "dataset": "data/processed/dataset_v2",
+  "dataset_manifest_sha256": "90ba166513d1ec23a3965dc9d02bad4502800140022e708b4cebb1cad17179b1",
+  "dataset_scaler_sha256": "8105e9d9374f1ec444a64d63c656952a9ed4b44af67587d2e2ddef8533e51c82",
+  "seed": 31,
+  "model_description": "Original compact target-only PatchTST + separate channel-fusion ablations; no pretrained weights",
+  "future_known_input": "Request schedule from manifest, at target bin midpoints; no future measured outcomes",
+  "train_only_fallback_active_rate": 10.241712707182321,
+  "train_only_checkpoint_selection": true,
+  "overlapping_windows_are_independent_replicates": false,
+  "experiment_config": {
+    "dataset": "data/processed/dataset_v2",
+    "seed": 31,
+    "target_column": "new_delivered_pairs",
+    "history_features": [
+      "new_delivered_pairs",
+      "r1_nonraw_fraction",
+      "r2_nonraw_fraction",
+      "r3_nonraw_fraction",
+      "recent_deliveries_mean_3"
+    ],
+    "known_future_features": [
+      "planned_active",
+      "normalized_time_to_start",
+      "normalized_time_to_end"
+    ],
+    "model": {
+      "patch_length": 4,
+      "patch_stride": 2,
+      "d_model": 32,
+      "n_heads": 4,
+      "n_layers": 2,
+      "d_ff": 64,
+      "dropout": 0.1,
+      "revin": true
+    },
+    "training": {
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "batch_size": 64,
+      "max_epochs": 80,
+      "patience": 12,
+      "moving_average_bins": 4
+    },
+    "model_variants": [
+      "patchtst_target_only",
+      "fusion_target_only",
+      "fusion_history",
+      "fusion_history_schedule"
+    ]
+  },
+  "best_epochs": {
+    "patchtst_target_only": 25,
+    "fusion_target_only": 11,
+    "fusion_history": 8,
+    "fusion_history_schedule": 77
+  },
+  "software": {
+    "python": "3.12.10",
+    "torch": "2.15.0+cpu",
+    "numpy": "2.5.4",
+    "pandas": "3.1.0"
+  }
+}
