@@ -1,0 +1,38 @@
+name: V21 reproducibility checks
+on:
+  push:
+    branches: [main, milestone-21-code-only]
+    paths: ['v21/**', '.github/workflows/v21-ci.yml']
+  pull_request:
+    branches: [main]
+    paths: ['v21/**', '.github/workflows/v21-ci.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source-windows:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.10'
+      - name: Clean source profile (artifact-dependent tests excluded)
+        working-directory: v21/source
+        run: python -B scripts/run_v18_clean_validation.py
+  web-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: v21/source/web/lab
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+          cache: npm
+          cache-dependency-path: v21/source/web/lab/package-lock.json
+      - run: npm ci
+      - run: npm run build

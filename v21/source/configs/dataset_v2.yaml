@@ -1,0 +1,39 @@
+# Independent three-router simulations; only the classical delay shifts at test.
+# Values are exploratory simulator parameters, not calibrated hardware estimates.
+base_config: configs/pilot.yaml
+experiment_prefix: n3_expanded_v2
+reference_delay_ms: 0.1
+shifted_delays_ms: [0.3, 0.5]
+
+splits:
+  train: {first_seed: 1000, n_runs: 32}
+  validation: {first_seed: 2000, n_runs: 8}
+  test: {first_seed: 3000, n_runs: 8}
+
+scenario_design:
+  design_seed: 20261030
+  request_start_ms: [70, 90, 110, 130]
+  request_end_ms: [190, 210, 230]
+  min_request_duration_ms: 70
+  request_memory_size: [3, 4, 5, 6]
+  quantum_link_length_km: [1.0, 1.5, 2.0]
+
+forecasting:
+  input_columns:
+    - new_delivered_pairs
+    - r1_nonraw_fraction
+    - r2_nonraw_fraction
+    - r3_nonraw_fraction
+    - scheduled_request_active
+    - ms_until_request_start
+    - ms_until_request_end
+    - request_memory_size_known
+    - quantum_link_length_km_known
+    - recent_deliveries_mean_3
+  target_column: new_delivered_pairs
+  lookback_bins: 16
+  horizon_bins: 5
+  stride_bins: 1
+
+output:
+  dataset_name: dataset_v2

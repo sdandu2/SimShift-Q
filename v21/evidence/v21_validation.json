@@ -1,0 +1,31 @@
+{
+  "python": "3.13.5",
+  "platform": "Linux",
+  "versions": {
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "matplotlib": "3.10.8",
+    "scikit-learn": "1.8.0",
+    "torch": "2.10.0+cpu",
+    "lightgbm": "4.6.0",
+    "pytest": "9.0.2",
+    "PyYAML": "6.0.3"
+  },
+  "node": "v22.16.0",
+  "source_tests": {
+    "passed": 333,
+    "deselected": 39,
+    "fresh_install": false
+  },
+  "node_tests": {
+    "passed": 46,
+    "failed": 0
+  },
+  "archive_checks": {
+    "outputs": 16,
+    "source_files": 3,
+    "primary_reproduced": true
+  },
+  "full_frozen_input_replay": false,
+  "github_publication": false
+}

@@ -1,0 +1,50 @@
+# V14-A development-data proposal — metadata-only. Not frozen; no simulations.
+# New V14 training/validation labels may be tuned only within V14 development.
+# Do not use V12/V13 test traces to train V14 candidates or fit normalizers.
+project: SimShift-Q
+status: draft_metadata_only_no_simulations
+experiment_prefix: n3_v14_development
+base_config: configs/pilot.yaml
+forecasting:
+  time_bin_ms: 5
+  history_bins: 16
+  horizon_bins: 5
+  windows_per_run_expected: 30
+cohorts:
+  train:
+    split: train
+    first_seed: 29000
+    n_scenarios: 48
+    design_seed: 20261206
+    signaling_delays_ms: [0.1, 0.3, 0.55]
+    coherence_times_s: [0.001, 0.003, 0.008, 10.0]
+    request_start_ms: [60, 70, 90, 110, 130]
+    request_end_ms: [180, 200, 220, 240]
+    min_request_duration_ms: 70
+    request_memory_size: [2, 3, 4, 5, 6, 7, 8]
+    quantum_link_length_km: [0.75, 1.0, 1.5, 2.0, 2.75, 3.25]
+  validation_in_range:
+    split: validation
+    first_seed: 30000
+    n_scenarios: 8
+    design_seed: 20261207
+    signaling_delays_ms: [0.1, 0.3, 0.55]
+    coherence_times_s: [0.001, 0.003, 0.008, 10.0]
+    request_start_ms: [60, 70, 90, 110, 130]
+    request_end_ms: [180, 200, 220, 240]
+    min_request_duration_ms: 70
+    request_memory_size: [2, 3, 4, 5, 6, 7, 8]
+    quantum_link_length_km: [0.75, 1.0, 1.5, 2.0, 2.75, 3.25]
+  validation_shift:
+    split: validation
+    first_seed: 30100
+    n_scenarios: 8
+    design_seed: 20261208
+    signaling_delays_ms: [0.15, 0.35, 0.65]
+    coherence_times_s: [0.002, 0.005, 0.010, 10.0]
+    request_start_ms: [60, 70, 90, 110, 130]
+    request_end_ms: [180, 200, 220, 240]
+    min_request_duration_ms: 70
+    request_memory_size: [2, 3, 4, 5, 6, 7, 8]
+    quantum_link_length_km: [0.75, 1.0, 1.5, 2.0, 2.75, 3.25]
+# No V14 test set is specified. Define and seal later, independently.

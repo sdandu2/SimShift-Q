@@ -1,0 +1,29 @@
+# Dataset 02: paired signaling-delay comparison based on the verified pilot.
+# All configurations are exploratory; no physical calibration is implied.
+base_config: configs/pilot.yaml
+experiment_prefix: n3_delay_study
+
+in_distribution:
+  classical_delay_ms: 0.1
+  train_seeds: [31, 32, 33, 34, 35, 36, 37, 38]
+  validation_seeds: [39, 40]
+  test_seeds: [41, 42]
+
+shifted_test:
+  # Reuse ONLY the held-out test seeds for paired comparisons.
+  seeds: [41, 42]
+  classical_delays_ms: [0.3, 0.5]
+
+forecasting:
+  input_columns:
+    - new_delivered_pairs
+    - r1_nonraw_fraction
+    - r2_nonraw_fraction
+    - r3_nonraw_fraction
+  target_column: new_delivered_pairs
+  lookback_bins: 16
+  horizon_bins: 5
+  stride_bins: 1
+
+output:
+  dataset_name: dataset_v1

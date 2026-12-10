@@ -1,0 +1,1 @@
+export function shortest(g:{edges:number[][]},start:number,end:number){const q:number[][]=[[start]],seen=new Set([start]);while(q.length){const path=q.shift()!,v=path[path.length-1];if(v===end)return path;for(const [a,b] of g.edges){const n=a===v?b:b===v?a:0;if(n&&!seen.has(n)){seen.add(n);q.push([...path,n])}}}return []}

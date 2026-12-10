@@ -1,0 +1,61 @@
+# Fixed V13-D candidate selection, before any prospective V13 test simulations.
+project: SimShift-Q
+status: ready_for_freeze_no_v13_test_generated
+selected_using: V9_train_and_V9_validation_only
+research_warning: V13 conditions were designed after inspecting V12; this is fresh-seed confirmation, not preregistration.
+seed: 31
+scenario_config: configs/v13_confirmation_draft.yaml
+scenarios: 480
+paired_families: 40
+cohorts:
+  parameter_shift: 20
+  joint_shift: 20
+forecast:
+  history_bins: 16
+  horizon_bins: 5
+  time_bin_ms: 5
+model_decisions:
+  primary: histgb_condition__attenuate_0p5
+  prespecified_comparators:
+    - histgb_condition
+    - histgb_condition__attenuate_1p0
+    - lightgbm_condition
+    - ridge_condition
+    - patchtst_condition
+    - frozen_patchtst_v9
+    - schedule_gated_average
+  zero_risk:
+    training: V9_train_only
+    calibration: leave_one_training_scenario_family_out
+    eligibility_min_active_future_bins: 2
+    probability_warning_threshold: 0.5
+    primary_attenuation_strength: 0.5
+    reliability_sensitivity_strength: 1.0
+    active_forecast_threshold_pairs: 0.5
+  physically_enforced:
+    nonnegative: true
+    request_inactive_equals_zero: true
+analysis:
+  independent_unit: seed_defined_scenario_family
+  aggregation: mean_MAE_per_complete_simulator_run_then_equal_family_average
+  confidence_intervals: percentile_paired_family_bootstrap
+  bootstrap_resamples: 2000
+  bootstrap_seed: 31
+  # Main comparison for the compound-shift hypothesis.
+  primary_cohort: joint_shift
+  primary_metric: mean_run_mae
+  primary_comparison: histgb_condition__attenuate_0p5_vs_frozen_patchtst_v9
+  second_primary_policy_comparison: histgb_condition__attenuate_0p5_vs_histgb_condition
+  secondary_metrics:
+    - mean_run_active_mae
+    - functioning_run_mae
+    - zero_throughput_run_mae
+    - zero_throughput_fraction_active_predictions_gt_0p5
+    - zero_active_horizon_Brier
+    - forecast_bias
+    - five_step_horizon_mae
+  limitations:
+    - historical_PatchTST_V9_has_fewer_inputs_than_condition_aware_candidates
+    - sample_conditions_informed_by_V12_explorations
+    - two_family_V9_validation_selection_is_uncertain
+    - no_model_or_threshold_changes_after_test_evaluation

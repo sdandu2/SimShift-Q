@@ -1,0 +1,20 @@
+source_config: configs/coherence_v9.yaml
+experiment_prefix: n3_regime_v10
+model_source_experiment: null
+test:
+  first_seed: 17000
+  n_scenarios: 8
+  signaling_delays_ms: [0.1, 0.3, 0.5]
+  coherence_times_s: [0.001, 0.002, 0.003, 0.004, 0.005, 0.007, 10.0]
+classifier:
+  min_active_future_bins: 2
+  threshold: 0.5
+  polynomial_degree: 2
+  positive_rate_neighbors: 16
+conditional_model:
+  training_seed: 31
+  max_epochs: 55
+  patience: 10
+output:
+  dataset_name: dataset_v10_regime
+  experiment_prefix: regime_v10

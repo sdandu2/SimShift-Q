@@ -1,0 +1,29 @@
+{
+  "name": "simshift-q-lab",
+  "version": "0.14.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "build": "tsc --noEmit && vite build",
+    "start": "node --experimental-strip-types server.ts",
+    "test": "node --experimental-strip-types --test server.test.ts routing.test.ts story.test.ts navigation.test.ts display-copy.test.ts forecast-model.test.ts network-model.test.ts risk-model.test.ts benchmark-model.test.ts research-model.test.ts audit-plan.test.mjs",
+    "dev": "vite",
+    "audit:browser": "node audit-browser.mjs",
+    "audit:browser:full": "node audit-browser.mjs --full"
+  },
+  "dependencies": {
+    "react": "19.1.0",
+    "react-dom": "19.1.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.1.0",
+    "@types/react-dom": "19.1.0",
+    "typescript": "5.8.3",
+    "vite": "6.3.5",
+    "@vitejs/plugin-react": "4.4.1",
+    "playwright": "1.57.0"
+  }
+}

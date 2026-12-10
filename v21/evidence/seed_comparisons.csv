@@ -1,0 +1,13 @@
+training_seed,kind,cohort,topology,metric,reference,candidate,gain,ci_low,ci_high,physical_groups,wins
+31,point_active,confirmation_in_range,all,ae,last_value,adjacency_free_guarded,0.3011852098214957,0.1352745420076249,0.4840612774286862,12,11
+31,point_active,confirmation_physical_shift,all,ae,last_value,adjacency_free_guarded,0.0285788715462244,-0.0874818336694976,0.1199402267329897,12,9
+31,point_active,confirmation_topology_shift,all,ae,last_value,adjacency_free_guarded,0.2373018992386226,0.1678753627566952,0.3045739792861111,20,19
+43,point_active,confirmation_in_range,all,ae,last_value,adjacency_free_guarded,0.2657456178794659,0.1476393811170396,0.386726911980289,12,11
+43,point_active,confirmation_physical_shift,all,ae,last_value,adjacency_free_guarded,0.1008222572756784,0.065115824070286,0.1385241046547892,12,12
+43,point_active,confirmation_topology_shift,all,ae,last_value,adjacency_free_guarded,0.2361063797255267,0.1093683092273393,0.3373143398047845,20,19
+73,point_active,confirmation_in_range,all,ae,last_value,adjacency_free_guarded,0.1997656758061595,0.0387800352307524,0.3613694468065578,12,8
+73,point_active,confirmation_physical_shift,all,ae,last_value,adjacency_free_guarded,0.0589896251669243,0.0174192464225629,0.0954060591198873,12,9
+73,point_active,confirmation_topology_shift,all,ae,last_value,adjacency_free_guarded,0.2127936237524928,0.1442520311076658,0.2921692454849947,20,19
+mean_over_seeds,point_active,confirmation_in_range,all,ae,last_value,adjacency_free_guarded,0.2555655011690403,0.1095864413854069,0.4074807575956554,12,10
+mean_over_seeds,point_active,confirmation_physical_shift,all,ae,last_value,adjacency_free_guarded,0.0627969179962757,0.0034471762713127,0.1150927206685288,12,9
+mean_over_seeds,point_active,confirmation_topology_shift,all,ae,last_value,adjacency_free_guarded,0.2287339675722139,0.1437482915690928,0.3089699717008611,20,19

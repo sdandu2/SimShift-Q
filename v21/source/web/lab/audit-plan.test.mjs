@@ -1,0 +1,2 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {auditPlan,auditTimeouts} from './audit-plan.mjs';
+test('quick audit retains desktop and mobile with limited screenshots; full retains all five sizes',()=>{assert.deepEqual(auditPlan().viewports,[[1366,768],[390,844]]);assert.equal(auditPlan().captureAll,false);assert.equal(auditPlan(true).viewports.length,5);assert.equal(auditPlan(true).captureAll,true);assert.ok(auditTimeouts().action<auditTimeouts(true).action);assert.equal(auditTimeouts().budget,180000);});

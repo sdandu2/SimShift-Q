@@ -1,0 +1,33 @@
+# DESIGN DRAFT FOR THE NEXT, SEPARATELY FROZEN V13 EVALUATION.
+# Nothing in the development runner generates, trains on, or scores V13 test traces.
+# This protocol was informed by V12. It is not independently preregistered research.
+project: SimShift-Q
+status: draft_unfrozen_no_test_access
+experiment_prefix: n3_v13_confirmation
+base_config: configs/pilot.yaml
+training_config: configs/coherence_v9.yaml
+conditions:
+  signaling_delays_ms: [0.175, 0.375, 0.625]
+  coherence_times_s: [0.002, 0.005, 0.008, 10.0]
+cohorts:
+  parameter_shift:
+    first_seed: 27000
+    n_scenarios: 20
+    design_seed: 20261205
+    request_start_ms: [70, 90, 110, 130]
+    request_end_ms: [190, 210, 230]
+    min_request_duration_ms: 70
+    request_memory_size: [3, 4, 5, 6]
+    quantum_link_length_km: [1.0, 1.5, 2.0]
+  joint_shift:
+    first_seed: 28000
+    n_scenarios: 20
+    design_seed: 20261205
+    request_start_ms: [60, 100, 120]
+    request_end_ms: [190, 220, 240]
+    min_request_duration_ms: 70
+    request_memory_size: [2, 7, 8]
+    quantum_link_length_km: [0.75, 2.75, 3.25]
+# All 12 conditions are paired within every seed-defined family.
+# Predeclare primary outcomes before generation in the next V13 freeze phase:
+# joint-shift mean run MAE, functioning MAE, zero-throughput false-delivery behavior.

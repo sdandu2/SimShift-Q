@@ -1,0 +1,9 @@
+export type Mission='connect'|'reroute'|'recover'|'free';
+export type Graph={pts:number[][];edges:number[][];dest:number};
+export const missions=[{id:'connect',title:'Establish a Connection',detail:'Send a signal across an intact network.',topology:'ring5'},{id:'reroute',title:'Find Another Route',detail:'Break a link on the original shortest path, then deliver the signal.',topology:'ring5'},{id:'recover',title:'Diagnose and Restore',detail:'Interrupt the chain, test the failed route, restore the link, then deliver the signal.',topology:'chain5'}] as const;
+export function edgeOnPath(path:number[],edge:number[]|undefined){return !!edge&&path.some((v,i)=>i>0&&((path[i-1]===edge[0]&&v===edge[1])||(path[i-1]===edge[1]&&v===edge[0])))}
+export function missionPassed(mission:Mission,complete:boolean,failed:number,original:number[],edges:number[][],sawFailure:boolean){if(!complete)return false;switch(mission){case 'connect':return failed<0;case 'reroute':return failed>=0&&edgeOnPath(original,edges[failed]);case 'recover':return sawFailure&&failed<0;default:return false}}
+export function forecastCohort(cohorts:Record<string,string[]>,topology:string){return ['confirmation_topology_shift','confirmation_in_range','confirmation_physical_shift'].find(c=>cohorts[c]?.includes(topology))??null}
+export const evidenceTopologies=['chorded_ring5','ring5','chain5','branch5'];
+export type EvidenceRow={topology:string;kind:string;metric:string;candidate:string;reference:string;gain:number;ci_low:number;ci_high:number};
+export function topologyEvidence(rows:EvidenceRow[],topology:string){return rows.find(r=>r.topology===topology&&r.kind==='point_active'&&r.metric==='ae'&&r.candidate==='adjacency_free_guarded'&&r.reference==='last_value'&&Number.isFinite(r.gain)&&Number.isFinite(r.ci_low)&&Number.isFinite(r.ci_high))}
