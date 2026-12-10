@@ -25,7 +25,9 @@ The model forecasts the next 25 ms from 80 ms of history and the known request s
 
 ## Reproduce the evidence
 
-Start with the [V21 reproducibility guide](v21/README.md). Download `SimShift-Q_V17B_Results.zip` from [GitHub Releases](https://github.com/sdandu2/SimShift-Q/releases) once the V21 asset is published. Check its SHA-256 against [the archive manifest](v21/archive_sha256.txt). The original sealed dataset and frozen model weights are separate artifacts and are not included in the code release.
+Start with the [V21 reproducibility guide](v21/README.md). Download the [V17-B results archive](https://github.com/sdandu2/SimShift-Q/releases/download/v1.0.0-rc.1/SimShift-Q_V17B_Results.zip) and check its SHA-256 against [the archive manifest](v21/archive_sha256.txt). The [frozen artifact bundle](https://github.com/sdandu2/SimShift-Q/releases/tag/v1.0.0-rc.1) contains the sealed datasets, original checkpoints and restoration utility.
+
+**Frozen inference reproduced in a clean Windows CPU environment:** the author restored 5,153 verified files from the public release into a fresh tagged checkout, installed the recorded dependency versions in a new Python 3.12 virtual environment (PyTorch 2.15.0+cpu), and reran the three frozen training seeds. All 16 evaluation outputs matched the originals byte-for-byte after decompressing gzip ledgers. See the [clean replay guide and evidence](docs/V21_FROZEN_REPLAY.md).
 
 Windows PowerShell, from the repository root (Python 3.13 for analysis, Python 3.12 for source validation, Node 22.13+ for the lab):
 
@@ -65,4 +67,4 @@ Open http://127.0.0.1:4190.
 
 ## Scope and citation
 
-The independent study uses single-request static routes and networks of at most five router slots. The archived results can be verified separately from reproducing the original data generation and model fitting. Full end-to-end replay still needs the sealed inputs and weights; see the V21 guide for the exact restoration gates. The final manuscript is withheld pending author approval. The earlier Phase 1 manuscript remains in the repository. See [CITATION.cff](CITATION.cff) and [licensing decisions](docs/V21_PUBLICATION.md); no new reuse license is assumed.
+The independent study uses single-request static routes and networks of at most five router slots. The archived results can be verified separately from reproducing the original data generation and model fitting. Frozen inference with the original sealed inputs and weights has been reproduced; simulation generation and training from scratch, GPU parity and cross-platform inference have not been verified. The final manuscript is withheld pending author approval. The earlier Phase 1 manuscript remains in the repository. See [CITATION.cff](CITATION.cff) and [licensing decisions](docs/V21_PUBLICATION.md); no new reuse license is assumed.
