@@ -1,7 +1,7 @@
 import React,{useEffect,useId,useLayoutEffect,useRef} from 'react';
 import type {Page} from './navigation';
 
-export function BrandMark(){return <img className="identity-mark" src="/brand.svg" width="44" height="44" alt="" aria-hidden="true"/>}
+export function BrandMark(){return <img className="identity-mark" src={import.meta.env.BASE_URL+'brand.svg'} width="44" height="44" alt="" aria-hidden="true"/>}
 
 // The active underline measures the actual link, not a hard-coded column width.
 // A visible static underline remains available until measurement succeeds.
