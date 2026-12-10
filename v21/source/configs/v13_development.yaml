@@ -1,0 +1,53 @@
+project: SimShift-Q
+status: development_only; NOT a held-out V13 result
+seed: 31
+source_config: configs/coherence_v9.yaml
+train_split: train
+selection_split: validation
+forecasting:
+  history_bins: 16
+  horizon_bins: 5
+  time_bin_ms: 5
+  observed_history:
+    - new_delivered_pairs
+    - r1_nonraw_fraction
+    - r2_nonraw_fraction
+    - r3_nonraw_fraction
+    - recent_deliveries_mean_3
+  known_configuration:
+    - classical_delay_ms_known
+    - log10_coherence_ms_known
+    - request_memory_size_known
+    - quantum_link_length_km_known
+  future_schedule_features: 3
+candidates:
+  ridge_condition:
+    alpha: 10.0
+  histgb_condition:
+    max_iter: 120
+    learning_rate: 0.055
+    max_leaf_nodes: 15
+    min_samples_leaf: 24
+    l2_regularization: 5.0
+  lightgbm_condition:
+    n_estimators: 150
+    learning_rate: 0.04
+    num_leaves: 15
+    min_child_samples: 30
+    reg_lambda: 5.0
+  patchtst_condition:
+    patch_length: 4
+    patch_stride: 2
+    d_model: 32
+    n_heads: 4
+    n_layers: 2
+    d_ff: 64
+    dropout: 0.1
+    learning_rate: 0.001
+    weight_decay: 0.0001
+    batch_size: 64
+    max_epochs: 45
+    patience: 9
+reference_models:
+  - frozen_patchtst_v9
+  - schedule_gated_average

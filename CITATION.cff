@@ -1,9 +1,10 @@
 cff-version: 1.2.0
-message: "If you use SimShift-Q, please cite this research manuscript and the underlying SeQUeNCe/PatchTST papers."
-title: "SimShift-Q: Forecast Reliability Under Signaling-Delay and Quantum-Memory Shifts"
+message: "If you use SimShift-Q, please cite this software and the underlying SeQUeNCe and transformer research."
+title: "SimShift-Q: Quantum Network Forecasting Under Distribution Shift"
 authors:
   - family-names: Dandu
     given-names: Sudhamshu
-version: 0.1.0
-date-released: 2026-11-14
+version: 1.0.0-rc.1
 type: software
+repository-code: "https://github.com/sdandu2/SimShift-Q"
+abstract: "Classical forecasting of entanglement delivery counts in simulated quantum repeater networks, including matched graph-aware and adjacency-free transformers and independent distribution-shift evaluation."

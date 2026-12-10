@@ -1,0 +1,161 @@
+{
+  "description": "Explicit source-only profile, based on audited missing-artifact failures; not an exhaustive artifact manifest. Full suite excludes none.",
+  "tests": [
+    {
+      "nodeid": "tests/test_benchmarks_v13_confirmation.py::test_known_delay_and_v9_feature_parity",
+      "first_missing_artifact": "data/processed/dataset_v9_coherence_aware/train_run_manifest.csv"
+    },
+    {
+      "nodeid": "tests/test_benchmarks_v13_freeze.py::test_full_freeze_end_to_end",
+      "first_missing_artifact": "results/benchmarks/v13_v9_development/models/histgb_condition.joblib"
+    },
+    {
+      "nodeid": "tests/test_v14_ablations.py::test_fixture_prepare_and_feature_interface_parity",
+      "first_missing_artifact": "data/processed/dataset_v9_coherence_aware/train_run_manifest.csv"
+    },
+    {
+      "nodeid": "tests/test_v14_ablations.py::test_quick_training_evaluates_both_dev_cohorts",
+      "first_missing_artifact": "data/processed/dataset_v9_coherence_aware/train_run_manifest.csv"
+    },
+    {
+      "nodeid": "tests/test_v14_ablations.py::test_save_is_new_directory_only",
+      "first_missing_artifact": "data/processed/dataset_v9_coherence_aware/train_run_manifest.csv"
+    },
+    {
+      "nodeid": "tests/test_v14_audit.py::test_archived_train_and_validation_are_distinct",
+      "first_missing_artifact": "data/processed/dataset_v9_coherence_aware/train_run_manifest.csv"
+    },
+    {
+      "nodeid": "tests/test_v14_audit.py::test_readonly_audit_report_is_clear",
+      "first_missing_artifact": "data/processed/dataset_v9_coherence_aware/train_run_manifest.csv"
+    },
+    {
+      "nodeid": "tests/test_v14_audit_windows_newlines.py::test_full_preflight_reuses_existing_double_translated_audit",
+      "first_missing_artifact": "data/processed/dataset_v9_coherence_aware/train_run_manifest.csv"
+    },
+    {
+      "nodeid": "tests/test_v14_dropout.py::test_dropout_quick_fixture_matched_policies",
+      "first_missing_artifact": "data/processed/dataset_v9_coherence_aware/train_run_manifest.csv"
+    },
+    {
+      "nodeid": "tests/test_v14_dropout.py::test_save_fixture_outputs",
+      "first_missing_artifact": "data/processed/dataset_v9_coherence_aware/train_run_manifest.csv"
+    },
+    {
+      "nodeid": "tests/test_v14_history.py::test_same_origins_and_targets_and_scaler",
+      "first_missing_artifact": "data/processed/dataset_v9_coherence_aware/train_run_manifest.csv"
+    },
+    {
+      "nodeid": "tests/test_v14_history.py::test_nested_history_and_schedule_mask",
+      "first_missing_artifact": "data/processed/dataset_v9_coherence_aware/train_run_manifest.csv"
+    },
+    {
+      "nodeid": "tests/test_v14_history.py::test_quick_and_provenance",
+      "first_missing_artifact": "data/processed/dataset_v9_coherence_aware/train_run_manifest.csv"
+    },
+    {
+      "nodeid": "tests/test_v14_matched.py::test_V9_fixture_leakage_and_equal_information",
+      "first_missing_artifact": "data/processed/dataset_v9_coherence_aware/train_run_manifest.csv"
+    },
+    {
+      "nodeid": "tests/test_v14_matched.py::test_quick_training_smoke_with_V9_fixture",
+      "first_missing_artifact": "data/processed/dataset_v9_coherence_aware/train_run_manifest.csv"
+    },
+    {
+      "nodeid": "tests/test_v14_matched.py::test_matched_model_input_parity_and_static_consistency",
+      "first_missing_artifact": "data/processed/dataset_v9_coherence_aware/train_run_manifest.csv"
+    },
+    {
+      "nodeid": "tests/test_v14_matched.py::test_score_rejects_inactive_positive_forecasts",
+      "first_missing_artifact": "data/processed/dataset_v9_coherence_aware/train_run_manifest.csv"
+    },
+    {
+      "nodeid": "tests/test_v14_matched.py::test_result_writer_refuses_overwrite",
+      "first_missing_artifact": "data/processed/dataset_v9_coherence_aware/train_run_manifest.csv"
+    },
+    {
+      "nodeid": "tests/test_v14_physics.py::test_fixture_preserves_history_schedule_and_train_scaling",
+      "first_missing_artifact": "data/processed/dataset_v9_coherence_aware/train_run_manifest.csv"
+    },
+    {
+      "nodeid": "tests/test_v14_physics.py::test_quick_fixture_and_saved_outputs",
+      "first_missing_artifact": "data/processed/dataset_v9_coherence_aware/train_run_manifest.csv"
+    },
+    {
+      "nodeid": "tests/test_v14_adaptive.py::test_same_origins_and_train_scaling",
+      "first_missing_artifact": "data/processed/dataset_v9_coherence_aware/train_run_manifest.csv"
+    },
+    {
+      "nodeid": "tests/test_v14_adaptive.py::test_quick_end_to_end_and_new_directory",
+      "first_missing_artifact": "data/processed/dataset_v9_coherence_aware/train_run_manifest.csv"
+    },
+    {
+      "nodeid": "tests/test_v15_calibration.py::test_pipeline_and_calibration",
+      "first_missing_artifact": "data/processed/dataset_v9_coherence_aware/train_run_manifest.csv"
+    },
+    {
+      "nodeid": "tests/test_v15_calibration.py::test_export_and_no_overwrite",
+      "first_missing_artifact": "data/processed/dataset_v9_coherence_aware/train_run_manifest.csv"
+    },
+    {
+      "nodeid": "tests/test_v15_foundations.py::test_ledger_alignment",
+      "first_missing_artifact": "data/processed/dataset_v9_coherence_aware/train_run_manifest.csv"
+    },
+    {
+      "nodeid": "tests/test_v15_foundations.py::test_evaluation",
+      "first_missing_artifact": "data/processed/dataset_v9_coherence_aware/train_run_manifest.csv"
+    },
+    {
+      "nodeid": "tests/test_v15_foundations.py::test_exchange_integrity",
+      "first_missing_artifact": "data/processed/dataset_v9_coherence_aware/train_run_manifest.csv"
+    },
+    {
+      "nodeid": "tests/test_v15_hurdle.py::test_ledger_alignment",
+      "first_missing_artifact": "data/processed/dataset_v9_coherence_aware/train_run_manifest.csv"
+    },
+    {
+      "nodeid": "tests/test_v15_hurdle.py::test_pipeline_export",
+      "first_missing_artifact": "data/processed/dataset_v9_coherence_aware/train_run_manifest.csv"
+    },
+    {
+      "nodeid": "tests/test_v15_lightweight.py::test_reference_alignment_rejects_wrong_keys_truth_and_schedule",
+      "first_missing_artifact": "data/processed/dataset_v9_coherence_aware/train_run_manifest.csv"
+    },
+    {
+      "nodeid": "tests/test_v15_lightweight.py::test_end_to_end_fixture_and_no_overwrite",
+      "first_missing_artifact": "data/processed/dataset_v9_coherence_aware/train_run_manifest.csv"
+    },
+    {
+      "nodeid": "tests/test_v15_modular.py::test_modular_replay_and_fallback",
+      "first_missing_artifact": "data/processed/dataset_v9_coherence_aware/train_run_manifest.csv"
+    },
+    {
+      "nodeid": "tests/test_v15_modular.py::test_d1_alignment_rejects_corrupt_policy",
+      "first_missing_artifact": "data/processed/dataset_v9_coherence_aware/train_run_manifest.csv"
+    },
+    {
+      "nodeid": "tests/test_v15_modular.py::test_save_hashes_and_no_overwrite",
+      "first_missing_artifact": "data/processed/dataset_v9_coherence_aware/train_run_manifest.csv"
+    },
+    {
+      "nodeid": "tests/test_v15_quantiles.py::test_pipeline",
+      "first_missing_artifact": "data/processed/dataset_v9_coherence_aware/train_run_manifest.csv"
+    },
+    {
+      "nodeid": "tests/test_v15_quantiles.py::test_save_and_replay",
+      "first_missing_artifact": "data/processed/dataset_v9_coherence_aware/train_run_manifest.csv"
+    },
+    {
+      "nodeid": "tests/test_v15_transformers.py::test_reference_integrity",
+      "first_missing_artifact": "data/processed/dataset_v9_coherence_aware/train_run_manifest.csv"
+    },
+    {
+      "nodeid": "tests/test_v15_transformers.py::test_full_v15a_provenance_gate",
+      "first_missing_artifact": "data/processed/dataset_v9_coherence_aware/train_run_manifest.csv"
+    },
+    {
+      "nodeid": "tests/test_v15_transformers.py::test_pipeline_and_export",
+      "first_missing_artifact": "data/processed/dataset_v9_coherence_aware/train_run_manifest.csv"
+    }
+  ]
+}

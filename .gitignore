@@ -43,3 +43,11 @@ configs/*local*.yaml
 
 # Release archives should be GitHub Release assets, not repository history
 *.zip
+
+# V21 generated local artifacts
+/v21-reproduced/
+/.venv-v21-analysis/
+/v21/source/web/lab/node_modules/
+/v21/source/web/lab/dist/
+*.pyc
+__pycache__/

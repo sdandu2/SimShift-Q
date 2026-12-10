@@ -1,0 +1,48 @@
+# Python and virtual environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+
+# Jupyter and editor
+.ipynb_checkpoints/
+.vscode/settings.local.json
+.DS_Store
+
+# Simulator traces and model/data artifacts (track code and metadata, not bulk data)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+results/figures/*
+!results/figures/.gitkeep
+results/metrics/*
+!results/metrics/.gitkeep
+results/logs/*
+!results/logs/.gitkeep
+*.pt
+*.pth
+*.ckpt
+
+# Credentials / local overrides
+.env
+.env.*
+!*.example
+configs/*local*.yaml
+
+# V18: local research archives, model artifacts and environment exports
+/results/benchmarks/
+/data/v16*/
+/data/v17*/
+*.zip
+*.joblib
+*.pkl
+/research/v18/environment/
+# Catch historical generated data and results not covered by the older rules.
+/data/
+/results/

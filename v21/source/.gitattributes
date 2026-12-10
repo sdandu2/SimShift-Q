@@ -1,0 +1,2 @@
+# Research provenance hashes use exact bytes. Never normalize line endings.
+* -text

@@ -1,0 +1,19 @@
+# Notebook 09: selection on V4 validation, then paired NEW SeQUeNCe test scenarios.
+# Test delays were explored earlier, so interpret this as fresh-seed confirmation,
+# not fully preregistered independent confirmation.
+confirmation:
+  experiment_prefix: n3_confirmation_v5
+  first_seed: 9000
+  n_scenarios: 20
+  design_seed: 20261203
+  test_delays_ms: [0.1, 0.3, 0.5]
+  request_start_ms: [70, 90, 110, 130]
+  request_end_ms: [190, 210, 230]
+  min_request_duration_ms: 70
+  request_memory_size: [3, 4, 5, 6]
+  quantum_link_length_km: [1.0, 1.5, 2.0]
+evaluation:
+  bootstrap_repetitions: 2000
+  bootstrap_seed: 31
+output:
+  dataset_name: dataset_v5_confirmation

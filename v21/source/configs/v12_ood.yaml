@@ -1,0 +1,51 @@
+# PREDECLARED V12 — new seed families and genuinely unseen conditions.
+# Freeze the model bundle BEFORE generating V12 test data.
+project: SimShift-Q
+experiment_prefix: n3_v12_ood
+base_config: configs/pilot.yaml
+training_config: configs/coherence_v9.yaml
+random_seed: 31
+statistics:
+  bootstrap_repetitions: 2000
+  bootstrap_seed: 31
+forecasting:
+  history_bins: 16
+  horizon_bins: 5
+  bin_ms: 5
+# Both cohorts use the same 3 x 4 delay/coherence grid, paired within seed.
+# Reference V9 training delays: [0.1, 0.2, 0.4] ms;
+# training coherence: [0.001, 0.003, 0.010, 10.0] seconds.
+# At 0.65 ms delay: extrapolation beyond V9 training range.
+conditions:
+  signaling_delays_ms: [0.15, 0.35, 0.65]
+  coherence_times_s: [0.0025, 0.0045, 0.006, 10.0]
+cohorts:
+  parameter_shift:
+    first_seed: 25000
+    n_scenarios: 20
+    design_seed: 20261204
+    request_start_ms: [70, 90, 110, 130]
+    request_end_ms: [190, 210, 230]
+    min_request_duration_ms: 70
+    request_memory_size: [3, 4, 5, 6]
+    quantum_link_length_km: [1.0, 1.5, 2.0]
+  joint_shift:
+    first_seed: 26000
+    n_scenarios: 10
+    design_seed: 20261204
+    request_start_ms: [60, 100, 120]
+    request_end_ms: [190, 220, 240]
+    min_request_duration_ms: 70
+    request_memory_size: [2, 7, 8]
+    quantum_link_length_km: [0.75, 2.5, 3.0]
+# Separate smoke data; NEVER include these seeds in V12 test metrics.
+smoke:
+  first_seed: 24000
+  n_scenarios: 1
+  request_start_ms: [70]
+  request_end_ms: [210]
+  min_request_duration_ms: 70
+  request_memory_size: [4]
+  quantum_link_length_km: [1.5]
+  signaling_delays_ms: [0.15]
+  coherence_times_s: [0.0045, 10.0]

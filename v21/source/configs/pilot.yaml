@@ -1,0 +1,38 @@
+# Pilot values are exploratory, based on official SeQUeNCe three-router examples.
+# This configuration has not been run or scientifically calibrated yet.
+project: SimShift-Q
+experiment_name: three_node_pilot
+random_seed: 31
+
+simulation:
+  backend: SeQUeNCe
+  topology: three_node_repeater_chain
+  duration_ms: 250
+  time_bin_ms: 5
+  request_start_ms: 20
+  request_end_ms: 230
+  request_memory_size: 6
+  memory_sizes: {r1: 8, r2: 16, r3: 8}
+  coherence_time_s: 10.0
+  raw_fidelity: 0.95
+  request_fidelity: 0.8
+  classical_delay_ms: 0.1
+  quantum_attenuation_db_per_m: 0.00001
+  quantum_link_length_km: 1.0
+
+forecasting:
+  primary_model: PatchTST
+  preliminary_lookback_bins: 32
+  preliminary_horizon_bins: [1, 5, 10]
+  candidate_targets:
+    - new_delivered_pairs
+    - r1_nonraw_fraction
+    - r2_nonraw_fraction
+    - r3_nonraw_fraction
+
+splitting:
+  grouping_unit: complete_simulation_run
+  train_fraction: 0.70
+  validation_fraction: 0.15
+  test_fraction: 0.15
+  # Never split the first pilot's overlapping windows into train/test.

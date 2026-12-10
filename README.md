@@ -1,83 +1,68 @@
 # SimShift-Q
 
-**Forecast Reliability Under Signaling-Delay and Quantum-Memory Shifts**  
-*PatchTST-derived time-series forecasting of end-to-end entanglement deliveries in SeQUeNCe*
+**Machine learning for quantum network forecasting under distribution shift**
 
-SimShift-Q investigates whether a classical learned forecaster can predict end-to-end quantum-network entanglement delivery counts, and how its reliability changes when signaling latency or quantum-memory coherence differs from the conditions used during training. This is a **research prototype**, not a quantum processor model or a deployed network control system.
+SimShift-Q studies how well classical forecasting models predict entanglement delivery in simulated quantum repeater networks when network topology or physical conditions change. The project uses SeQUeNCe 1.3.1, matched temporal transformers and independent confirmation experiments. It is a research prototype, not a deployed quantum network controller.
 
-## Research task
+## Results at a glance
 
-- **Simulator:** SeQUeNCe 1.3.1; three-router linear network with intermediate BSM nodes.
-- **Target:** newly completed end-to-end entangled pairs, in 5-ms bins.
-- **History/horizon:** previous 16 bins (80 ms) → next five bins (25 ms).
-- **Architecture:** compact PatchTST-derived, channel-fusion model; later versions include known request schedules, signaling delay and coherence time.
-- **Protocol:** hold out **complete simulation runs**, not overlapping windows; report active-bin error and scenario-level uncertainty.
+| Research measure | Result |
+| --- | ---: |
+| V16 development simulations | 768 |
+| Independent V17 confirmation simulations | 1,248 |
+| Total development and confirmation simulations | 2,016 |
+| Forecasting methods compared | 12 |
+| Primary topology-shift MAE reduction vs persistence | **9.89%** |
+| Matched physical settings improved | **19/20** |
 
-## Verified archived Phase 1 results
+![Independent topology-shift benchmark](v21/evidence/figures/03_point_benchmark.png)
 
-The frozen **V11** assessment used **20 paired scenario families × 3 delays × 5 coherence settings = 300 simulation runs**. Values below were independently recomputed from the included `run_scores.csv` during repository preparation; they are **not** the result of rerunning SeQUeNCe in a new environment.
+The guarded adjacency-free forecast reduced active-bin MAE from **2.312359 to 2.083625 pairs per 5-ms bin**. The paired 95% bootstrap interval for the absolute gain was [0.143748, 0.308970], using 20 matched physical settings across four five-router graphs excluded from fitting. Neither raw neural point head beat persistence under topology shift. The graph transformer ranked zero-delivery events best (AUROC 0.9207), but threshold transfer under physical shift was poor. These are simulation results, not hardware validation.
 
-| Method | Mean run MAE (pairs / 5-ms bin) | Active-bin MAE |
-| --- | ---: | ---: |
-| Two-stage PatchTST (configuration-only classifier) | **0.936** | 1.315 |
-| Direct coherence-aware PatchTST | 0.956 | 1.340 |
-| Schedule-gated moving average | 1.755 | 2.510 |
-| Always-zero diagnostic | 3.424 | 4.797 |
+## Research approach
 
-**Important negative result:** the two-stage versus direct-model gain is only ~0.020 MAE, with a paired seed-bootstrap 95% interval of **[−0.013, 0.057]**. The direct model is more accurate on **complete zero-throughput** runs (MAE 0.057 versus 0.238), while the two-stage model is better on the 240 functioning runs (1.110 versus 1.180). No general superiority claim is made for the two-stage approach.
+The model forecasts the next 25 ms from 80 ms of history and the known request schedule. Both spatial variants have the same parameter count and temporal encoder; only the aggregation neighborhood changes. The frozen forecasting policy combines the learned median with persistence, falling back to a history median for sparse histories. Development and independent confirmation are separated; confirmation is not used to refit the models.
 
-![Final V11 forecast comparison](results/figures/final_robustness_v11_20261030T164210Z/coherence_mae.png)
+## Reproduce the evidence
 
-See the full source figures in `results/figures/final_robustness_v11_20261030T164210Z/` and the original manuscript [`SimShift-Q_Phase1_Research_Paper.docx`](SimShift-Q_Phase1_Research_Paper.docx).
+Start with the [V21 reproducibility guide](v21/README.md). Download `SimShift-Q_V17B_Results.zip` from [GitHub Releases](https://github.com/sdandu2/SimShift-Q/releases) once the V21 asset is published. Check its SHA-256 against [the archive manifest](v21/archive_sha256.txt). The original sealed dataset and frozen model weights are separate artifacts and are not included in the code release.
 
-## Quick start (Windows PowerShell)
+Windows PowerShell, from the repository root (Python 3.13 for analysis, Python 3.12 for source validation, Node 22.13+ for the lab):
 
 ```powershell
-py -3.12 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-python -m pip install -r requirements-ml.txt
-python -m pip install -e .
-python -m pytest -q tests
-python scripts/verify_v11_results.py
+$archive = (Resolve-Path "$HOME/Downloads/SimShift-Q_V17B_Results.zip").Path
+py -3.13 v21/tools/check_release.py --archive $archive --all
 ```
 
-The last command checks published **archived** metrics and SHA-256 hashes, without retraining. See [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md) for the original Windows environment, full-data restoration, and notebook execution instructions.
+This installs analysis dependencies in a temporary environment, checks 16 archived output hashes and 3 source hashes, reproduces the primary statistics, runs the Windows source-only test profile and tests/builds the web lab using the committed dependency lockfile. It does **not** regenerate the original simulations or retrain the frozen models. Previous validation recorded 333 source tests passed (39 artifact-dependent tests deselected) and 46 web tests passed; see [validation evidence](v21/evidence/v21_validation.json).
 
-## Project layout
+## Interactive research lab
 
-| Folder | Contents |
+![SimShift-Q local research lab homepage](v21/evidence/figures/10_website_preview.png)
+
+The lab provides archived forecast playback, topology comparisons, risk threshold exploration and benchmark analysis. The network routing activity is a classical graph demonstration. The image shows a local release-candidate preview; no deployed URL is claimed.
+
+```powershell
+$env:SIMSHIFT_ARCHIVE = (Resolve-Path "$HOME/Downloads/SimShift-Q_V17B_Results.zip").Path
+Set-Location v21/source/web/lab
+npm ci
+npm run build
+npm start
+```
+
+Open http://127.0.0.1:4190.
+
+## Repository guide
+
+| Path | Contents |
 | --- | --- |
-| `src/simshift_q/` | SeQUeNCe runner, data processing, transformer implementations and evaluation |
-| `notebooks/` | Original chronological experiments **01–15**, preserved with saved outputs |
-| `configs/` | Original simulation, model and dataset scenario settings |
-| `tests/` | Validation suite (91 tests passed in audit environment) |
-| `results/checkpoints/` | Small trained models, logistic classifier and source checkpoints |
-| `results/metrics/final_robustness_v11_*/` | Frozen V11 result CSVs, predictions and uncertainty summaries |
-| `results/figures/` | Experiment figures, including final V11 visualizations |
-| `results/logs/` | Experiment manifests and source metadata |
-| `data/processed/dataset_v9_coherence_aware/` | Frozen V9 scaler and split manifests only |
-| `examples/` | A pair of representative simulated V11 feature traces |
-| `docs/` | Reproduction protocol, research notes, data dictionary and audit |
+| `v21/source/` | Provenance-preserving V18 source and V19 web lab |
+| `v21/evidence/` | Reproduced statistics, figures and recorded verification logs |
+| `v21/tools/` | Reproduction and publication utilities |
+| `src/`, `configs/`, `notebooks/`, `results/` | Original Phase 1 experiments retained for continuity |
+| `docs/PHASE1_README.md` | Original Phase 1 overview |
+| `docs/REPRODUCIBILITY.md` | Original V11 reproduction instructions |
 
-## Full research artifacts
+## Scope and citation
 
-The full collection of simulator runs, raw and processed data and older large metric outputs is distributed **separately** as `SimShift-Q_Research_Artifacts_v0.1.0.zip` to avoid committing thousands of generated files. When this repository is published, attach that companion archive to **GitHub Release v0.1.0**. Its download URL is deliberately not inserted until the archive has been uploaded.
-
-To restore from the ZIP downloaded into this directory:
-
-```powershell
-Expand-Archive -Path .\SimShift-Q_Research_Artifacts_v0.1.0.zip -DestinationPath . -Force
-```
-
-## Scope and limitations
-
-- This is **within-SeQUeNCe parameter-shift testing**, not SeQUeNCe-to-QuISP transfer.
-- Only a three-router topology and five-step **count** forecast are implemented for the final comparison; the initial proposal's broader targets are not completed claims.
-- More modern forecasting baselines and additional topologies are planned, **not included or beaten** in this release.
-- Overlapping windows are correlated; V11 inference resamples whole seed-defined scenario families.
-- `.pt` and `.joblib` checkpoints are serialized models; load only artifacts from trusted sources.
-
-## Attribution and citation
-
-This research uses the [SeQUeNCe quantum-network simulator](https://github.com/sequence-toolbox/SeQUeNCe) and a **PatchTST-derived** approach, not the pretrained weights or unmodified official PatchTST implementation. See [`references/README.md`](references/README.md) and the Phase 1 manuscript for references and implementation lineage. Reuse terms for the original SimShift-Q code and data still require an explicit author-selected license; see [`docs/LICENSE_DECISION.md`](docs/LICENSE_DECISION.md).
+The independent study uses single-request static routes and networks of at most five router slots. The archived results can be verified separately from reproducing the original data generation and model fitting. Full end-to-end replay still needs the sealed inputs and weights; see the V21 guide for the exact restoration gates. The final manuscript is withheld pending author approval. The earlier Phase 1 manuscript remains in the repository. See [CITATION.cff](CITATION.cff) and [licensing decisions](docs/V21_PUBLICATION.md); no new reuse license is assumed.

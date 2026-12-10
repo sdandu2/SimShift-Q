@@ -1,0 +1,6 @@
+# Run in the existing SimShift-Q Python environment.
+-r requirements.txt
+# SeQUeNCe is not needed for V9 development when restored trace CSVs exist.
+# Install the CPU or CUDA PyTorch build appropriate for your hardware first if needed.
+torch>=2.2
+lightgbm>=4.0,<5

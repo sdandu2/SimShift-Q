@@ -1,0 +1,32 @@
+name: V21 archived result reproduction
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: Published release containing SimShift-Q_V17B_Results.zip
+        required: true
+        default: v1.0.0-rc.1
+        type: string
+permissions:
+  contents: read
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+          cache: npm
+          cache-dependency-path: v21/source/web/lab/package-lock.json
+      - name: Download published archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
+        run: gh release download "$RELEASE_TAG" --pattern SimShift-Q_V17B_Results.zip --dir "$RUNNER_TEMP"
+      - name: Recompute statistics and run lab tests
+        run: python v21/tools/check_release.py --archive "$RUNNER_TEMP/SimShift-Q_V17B_Results.zip" --analysis --web

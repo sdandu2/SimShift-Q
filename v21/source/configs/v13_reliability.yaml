@@ -1,0 +1,13 @@
+project: SimShift-Q
+status: V9 development only; no V13 prospective test data
+seed: 31
+min_active_future_bins: 2
+logistic_c: 0.2
+risk_warning_threshold: 0.5
+# Fixed, exploratory strength choices; no automatic selection or test-peeking.
+risk_strengths: [0.5, 1.0]
+base_models:
+  - histgb_condition
+  - lightgbm_condition
+  - patchtst_condition
+  - frozen_patchtst_v9
