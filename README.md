@@ -40,6 +40,8 @@ This installs analysis dependencies in a temporary environment, checks 16 archiv
 
 ## Interactive research lab
 
+**GitHub Pages:** [SimShift-Q Research Lab](https://sdandu2.github.io/SimShift-Q/) (available after the Pages deployment succeeds). The static build serves verified archived research data; it does not perform live inference or quantum simulation. See [Pages deployment](v21/README.md#github-pages-deployment).
+
 ![SimShift-Q local research lab homepage](v21/evidence/figures/10_website_preview.png)
 
 The lab provides archived forecast playback, topology comparisons, risk threshold exploration and benchmark analysis. The network routing activity is a classical graph demonstration. The image shows a local release-candidate preview; no deployed URL is claimed.

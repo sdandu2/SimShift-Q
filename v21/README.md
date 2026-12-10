@@ -60,3 +60,11 @@ The [public frozen artifact bundle](https://github.com/sdandu2/SimShift-Q/releas
 - The 171 MiB V17-B ZIP and 265.87 MiB frozen bundle are published as release assets. Confirm redistribution rights and select reuse terms separately before a stable release.
 - The pinned source verifier and the clean CPU frozen replay passed in separate author-run checkouts. Source-only tests and offline analysis are distinct from end-to-end simulation/training reproducibility.
 - See `../docs/V21_PUBLICATION.md` for the clean-branch, licensing and release gates.
+
+## GitHub Pages deployment
+
+The same React lab can be hosted at https://sdandu2.github.io/SimShift-Q/ without a persistent Node server. In repository Settings → Pages, choose **GitHub Actions** as the source, then run **Deploy SimShift-Q research lab to Pages** on `main`. The workflow downloads the pinned public V17-B archive, checks its SHA-256 and the original 16 output and three source hashes, exports the read-only API to static JSON, builds with `/SimShift-Q/` as the base path, and runs desktop and mobile browser checks. Only the built website and derived public archive data are deployed. The frozen checkpoint bundle and withheld manuscript are not copied into Pages.
+
+Static forecast playback includes every archived origin (16–45) for all 1,248 runs and all three training seeds, with each run served as a separate JSON file. The local API previously restricted origin selection to 16 and 45 even though the interface listed all 30; the web-only deployment update aligns the local API with the actual archived inventory. It does not modify the scientific evaluator or the original saved predictions. The export checks every window for the expected five steps, 12 model predictions and rolling-16 interval, and compares a sample of first, interior and last origins for each seed against the existing API.
+
+For a local Pages preview (Node 22.16+, from `v21/source/web/lab`), set `SIMSHIFT_ARCHIVE` to the verified results ZIP, then run `npm ci`, `npm run build -- --mode pages --base /SimShift-Q/`, `node --experimental-strip-types --max-old-space-size=4096 export-pages.mjs`, and `npx vite preview --base /SimShift-Q/`. The normal `npm run build` / `npm start` workflow remains unchanged. A green deployment and successful public URL load are required before claiming the hosted site is live.

@@ -1,0 +1,59 @@
+name: Deploy SimShift-Q research lab to Pages
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'v21/source/web/lab/**'
+      - '.github/workflows/simshift-pages.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: simshift-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    defaults:
+      run:
+        working-directory: v21/source/web/lab
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+          cache: npm
+          cache-dependency-path: v21/source/web/lab/package-lock.json
+      - name: Download the pinned public research archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download v1.0.0-rc.1 --repo "$GITHUB_REPOSITORY" --pattern SimShift-Q_V17B_Results.zip --dir "$RUNNER_TEMP"
+          echo "aefdb4fc69fee3081e4aaa72af26cffe67408e3d15a7aba8e4d7687b2b883c53  $RUNNER_TEMP/SimShift-Q_V17B_Results.zip" | sha256sum --check
+          echo "SIMSHIFT_ARCHIVE=$RUNNER_TEMP/SimShift-Q_V17B_Results.zip" >> "$GITHUB_ENV"
+      - run: npm ci
+      - run: npm test
+      - run: node --experimental-strip-types --test static-api.test.ts
+      - run: npm run build -- --mode pages --base /SimShift-Q/
+      - run: node --experimental-strip-types --max-old-space-size=4096 export-pages.mjs
+      - run: npx playwright install --with-deps chromium
+      - run: node smoke-pages.mjs
+      - name: Prevent Jekyll processing
+        run: touch dist/.nojekyll
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: v21/source/web/lab/dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy verified static site
+        id: deployment
+        uses: actions/deploy-pages@v4
