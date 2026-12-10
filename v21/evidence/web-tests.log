@@ -1,0 +1,310 @@
+
+> simshift-q-lab@0.14.0 test
+> node --experimental-strip-types --test server.test.ts routing.test.ts story.test.ts navigation.test.ts display-copy.test.ts forecast-model.test.ts network-model.test.ts risk-model.test.ts benchmark-model.test.ts research-model.test.ts audit-plan.test.mjs
+
+TAP version 13
+# Subtest: quick audit retains desktop and mobile with limited screenshots; full retains all five sizes
+ok 1 - quick audit retains desktop and mobile with limited screenshots; full retains all five sizes
+  ---
+  duration_ms: 2.38315
+  type: 'test'
+  ...
+# (node:1276) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: comparison distinguishes zero reference, ties, and missing values
+ok 2 - comparison distinguishes zero reference, ties, and missing values
+  ---
+  duration_ms: 1.255256
+  type: 'test'
+  ...
+# Subtest: paired interval reversal swaps and negates endpoints, unavailable pair stays missing
+ok 3 - paired interval reversal swaps and negates endpoints, unavailable pair stays missing
+  ---
+  duration_ms: 0.188884
+  type: 'test'
+  ...
+# Subtest: setting results never mix topology scopes or replace missing models
+ok 4 - setting results never mix topology scopes or replace missing models
+  ---
+  duration_ms: 0.364517
+  type: 'test'
+  ...
+# (node:1277) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: forecast controls and model labels use title case
+ok 5 - forecast controls and model labels use title case
+  ---
+  duration_ms: 1.761846
+  type: 'test'
+  ...
+# Subtest: minor words and scientific notation are preserved
+ok 6 - minor words and scientific notation are preserved
+  ---
+  duration_ms: 0.313081
+  type: 'test'
+  ...
+# (node:1308) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: quick default, explicit selection and empty archive filters
+ok 7 - quick default, explicit selection and empty archive filters
+  ---
+  duration_ms: 0.896587
+  type: 'test'
+  ...
+# Subtest: next window stays inside filtered selection and wraps
+ok 8 - next window stays inside filtered selection and wraps
+  ---
+  duration_ms: 0.187021
+  type: 'test'
+  ...
+# Subtest: window MAE excludes inactive and unrevealed steps
+ok 9 - window MAE excludes inactive and unrevealed steps
+  ---
+  duration_ms: 0.990918
+  type: 'test'
+  ...
+# Subtest: chart domain never uses concealed targets or forecasts
+ok 10 - chart domain never uses concealed targets or forecasts
+  ---
+  duration_ms: 0.372189
+  type: 'test'
+  ...
+# (node:1319) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: every original and new route resolves uniquely, including direct links
+ok 11 - every original and new route resolves uniquely, including direct links
+  ---
+  duration_ms: 0.846051
+  type: 'test'
+  ...
+# Subtest: every workspace belongs to a visible primary navigation destination
+ok 12 - every workspace belongs to a visible primary navigation destination
+  ---
+  duration_ms: 0.215304
+  type: 'test'
+  ...
+# Subtest: forecast deep links retain exact context without changing route identity
+ok 13 - forecast deep links retain exact context without changing route identity
+  ---
+  duration_ms: 0.996127
+  type: 'test'
+  ...
+# Subtest: malformed deep link filters are safely ignored
+ok 14 - malformed deep link filters are safely ignored
+  ---
+  duration_ms: 0.130626
+  type: 'test'
+  ...
+# Subtest: ordinary lab entry resets stale scope while explicit risk and forecast links preserve it
+ok 15 - ordinary lab entry resets stale scope while explicit risk and forecast links preserve it
+  ---
+  duration_ms: 0.368493
+  type: 'test'
+  ...
+# Subtest: scope updates retain or clear setting deliberately and reset topology on cohort change
+ok 16 - scope updates retain or clear setting deliberately and reset topology on cohort change
+  ---
+  duration_ms: 0.379249
+  type: 'test'
+  ...
+# (node:1326) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: rerouting must interrupt an edge on the original shortest path
+ok 17 - rerouting must interrupt an edge on the original shortest path
+  ---
+  duration_ms: 1.283798
+  type: 'test'
+  ...
+# Subtest: restoration mission requires observed failure and intact delivery
+ok 18 - restoration mission requires observed failure and intact delivery
+  ---
+  duration_ms: 0.212809
+  type: 'test'
+  ...
+# Subtest: topology handoff never falls back to all topologies
+ok 19 - topology handoff never falls back to all topologies
+  ---
+  duration_ms: 0.172439
+  type: 'test'
+  ...
+# Subtest: evidence selection uses matching frozen point comparison and preserves negative lower bound
+ok 20 - evidence selection uses matching frozen point comparison and preserves negative lower bound
+  ---
+  duration_ms: 0.495394
+  type: 'test'
+  ...
+# (node:1332) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: digest filtering preserves exact names and SHA256
+ok 21 - digest filtering preserves exact names and SHA256
+  ---
+  duration_ms: 6.820345
+  type: 'test'
+  ...
+# Subtest: interval coverage enforces exact scope and rejects missing or ambiguous data
+ok 22 - interval coverage enforces exact scope and rejects missing or ambiguous data
+  ---
+  duration_ms: 0.177697
+  type: 'test'
+  ...
+# Subtest: primary confirmation requires a strictly positive lower bound
+ok 23 - primary confirmation requires a strictly positive lower bound
+  ---
+  duration_ms: 4.886541
+  type: 'test'
+  ...
+# (node:1359) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: threshold equality alerts; endpoints and confusion conservation
+ok 24 - threshold equality alerts; endpoints and confusion conservation
+  ---
+  duration_ms: 1.979313
+  type: 'test'
+  ...
+# Subtest: histogram conserves labels and puts score one in last bin
+ok 25 - histogram conserves labels and puts score one in last bin
+  ---
+  duration_ms: 0.481383
+  type: 'test'
+  ...
+# Subtest: guided objectives require detection and a nontrivial budget
+ok 26 - guided objectives require detection and a nontrivial budget
+  ---
+  duration_ms: 0.273601
+  type: 'test'
+  ...
+# Subtest: evidence requires exactly three distinct seeds and selected cohort
+ok 27 - evidence requires exactly three distinct seeds and selected cohort
+  ---
+  duration_ms: 0.367663
+  type: 'test'
+  ...
+# Subtest: pointer mapping clamps to the plot and rounds to slider precision
+ok 28 - pointer mapping clamps to the plot and rounds to slider precision
+  ---
+  duration_ms: 0.336435
+  type: 'test'
+  ...
+# (node:1370) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: intact chain has the expected shortest route
+ok 29 - intact chain has the expected shortest route
+  ---
+  duration_ms: 1.704199
+  type: 'test'
+  ...
+# Subtest: broken chain reports no path
+ok 30 - broken chain reports no path
+  ---
+  duration_ms: 0.33939
+  type: 'test'
+  ...
+# Subtest: broken ring finds alternate path
+ok 31 - broken ring finds alternate path
+  ---
+  duration_ms: 0.161353
+  type: 'test'
+  ...
+# Subtest: same source and destination is a zero-hop path
+ok 32 - same source and destination is a zero-hop path
+  ---
+  duration_ms: 0.151447
+  type: 'test'
+  ...
+# (node:1381) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: verified archive, primary result, complete table inventory
+ok 33 - verified archive, primary result, complete table inventory
+  ---
+  duration_ms: 2.879115
+  type: 'test'
+  ...
+# Subtest: all aggregate filters and primary result match
+ok 34 - all aggregate filters and primary result match
+  ---
+  duration_ms: 136.711989
+  type: 'test'
+  ...
+# Subtest: raw score ledger reproduces frozen alert metrics and subgroup mapping
+ok 35 - raw score ledger reproduces frozen alert metrics and subgroup mapping
+  ---
+  duration_ms: 3476.731371
+  type: 'test'
+  ...
+# Subtest: archive playback returns all 12 models and five aligned steps
+ok 36 - archive playback returns all 12 models and five aligned steps
+  ---
+  duration_ms: 6820.941287
+  type: 'test'
+  ...
+# Subtest: HTTP API is read-only, valid and rejects invalid filters
+ok 37 - HTTP API is read-only, valid and rejects invalid filters
+  ---
+  duration_ms: 53.493629
+  type: 'test'
+  ...
+# Subtest: editorial alert story uses the three actual physical-shift operating points
+ok 38 - editorial alert story uses the three actual physical-shift operating points
+  ---
+  duration_ms: 1.397768
+  type: 'test'
+  ...
+# Subtest: network bridge obtains matching archived topology comparisons
+ok 39 - network bridge obtains matching archived topology comparisons
+  ---
+  duration_ms: 2.470496
+  type: 'test'
+  ...
+# Subtest: risk missions are achievable and frozen transfer preserves exact counts
+ok 40 - risk missions are achievable and frozen transfer preserves exact counts
+  ---
+  duration_ms: 64.239174
+  type: 'test'
+  ...
+# Subtest: benchmark endpoint data preserves all twelve methods and exact primary failure
+ok 41 - benchmark endpoint data preserves all twelve methods and exact primary failure
+  ---
+  duration_ms: 8.429812
+  type: 'test'
+  ...
+# Subtest: benchmark scopes retain seed and topology, and exact failure setting has archived playback
+ok 42 - benchmark scopes retain seed and topology, and exact failure setting has archived playback
+  ---
+  duration_ms: 126.786147
+  type: 'test'
+  ...
+# Subtest: research provenance inventory and interval evidence match the verified archive
+ok 43 - research provenance inventory and interval evidence match the verified archive
+  ---
+  duration_ms: 3.14339
+  type: 'test'
+  ...
+# (node:1397) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: automatic hero cycles through each form and wraps
+ok 44 - automatic hero cycles through each form and wraps
+  ---
+  duration_ms: 0.708645
+  type: 'test'
+  ...
+# Subtest: direct endpoint selection maintains two distinct endpoints
+ok 45 - direct endpoint selection maintains two distinct endpoints
+  ---
+  duration_ms: 4.658829
+  type: 'test'
+  ...
+# Subtest: forecast challenge uses actual value relative to persistence, including exact ties
+ok 46 - forecast challenge uses actual value relative to persistence, including exact ties
+  ---
+  duration_ms: 0.123115
+  type: 'test'
+  ...
+1..46
+# tests 46
+# suites 0
+# pass 46
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 12718.186408

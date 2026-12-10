@@ -1,0 +1,25 @@
+project: SimShift-Q
+status: V14_DEVELOPMENT_ABLATION_NOT_TEST
+seed: 31
+source_data_plan_sha256: 64ecc84229b8506a1ecf639b97531c331f04ac453bc7c607839a9f385b6e9a24
+baseline_config: configs/v14_matched_development.yaml
+selection_cohort: validation_in_range
+report_cohorts: [validation_in_range, validation_shift]
+# All variants retain the known future request schedule and the same target,
+# feature standardization, model hyperparameters, and output gating.
+variants:
+  - full
+  - schedule_only
+  - history_plus_schedule
+  - configuration_plus_schedule
+  - no_delivery_history
+  - no_router_memory_history
+  - no_coherence_configuration
+# The neural subset tests the three major information groups, at fixed architecture.
+patchtst_variants:
+  - full
+  - schedule_only
+  - history_plus_schedule
+  - configuration_plus_schedule
+classical_models: [histgb_condition, lightgbm_condition]
+bootstrap: {family_resamples: 2000, seed: 31}

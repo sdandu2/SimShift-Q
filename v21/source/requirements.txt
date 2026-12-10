@@ -1,0 +1,13 @@
+# Initial research stack. Versions will be frozen in environment metadata for each run.
+# SeQUeNCe is installed separately after checking official instructions and Python compatibility.
+numpy
+pandas
+matplotlib
+scikit-learn
+PyYAML
+tqdm
+jupyterlab
+ipykernel
+pytest
+# PyTorch installation may depend on CPU/CUDA; install it once the machine is checked.
+# torch

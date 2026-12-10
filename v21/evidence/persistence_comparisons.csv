@@ -1,0 +1,16 @@
+training_seed,kind,cohort,topology,metric,reference,candidate,gain,ci_low,ci_high,physical_groups,wins
+mean_over_seeds,point_active,confirmation_in_range,all,ae,last_value,adjacency_free_guarded,0.2555655011690403,0.1095864413854069,0.4074807575956554,12,10
+mean_over_seeds,point_active,confirmation_in_range,chain3,ae,last_value,adjacency_free_guarded,0.2926889887390038,0.1866614202333111,0.4470657417535902,4,4
+mean_over_seeds,point_active,confirmation_in_range,chain4,ae,last_value,adjacency_free_guarded,-0.0345768528014776,-0.0983987098116251,0.0125287437663665,4,2
+mean_over_seeds,point_active,confirmation_in_range,diamond4,ae,last_value,adjacency_free_guarded,0.5085843675695949,0.3022029939743262,0.6613662098164828,4,4
+mean_over_seeds,point_active,confirmation_physical_shift,all,ae,last_value,adjacency_free_guarded,0.0627969179962757,0.0034471762713127,0.1150927206685288,12,9
+mean_over_seeds,point_active,confirmation_physical_shift,chain3,ae,last_value,adjacency_free_guarded,0.0628395507141711,-0.1017117531911012,0.1874454487529064,4,3
+mean_over_seeds,point_active,confirmation_physical_shift,chain4,ae,last_value,adjacency_free_guarded,0.0465249490968527,0.0060319613547078,0.0882440476190476,4,3
+mean_over_seeds,point_active,confirmation_physical_shift,diamond4,ae,last_value,adjacency_free_guarded,0.0790262541778032,0.0022617520217501,0.139328098876609,4,3
+mean_over_seeds,point_active,confirmation_topology_shift,all,ae,last_value,adjacency_free_guarded,0.2287339675722139,0.1437482915690928,0.3089699717008611,20,19
+mean_over_seeds,point_active,confirmation_topology_shift,branch5,ae,last_value,adjacency_free_guarded,0.041815618550671,-0.0199974180084564,0.1021688628640794,20,12
+mean_over_seeds,point_active,confirmation_topology_shift,chain5,ae,last_value,adjacency_free_guarded,0.0631437948352051,0.0340866150221388,0.0885909711170409,20,17
+mean_over_seeds,point_active,confirmation_topology_shift,chorded_ring5,ae,last_value,adjacency_free_guarded,0.407204271619696,0.2357609614156302,0.5568470566297273,20,19
+mean_over_seeds,point_active,confirmation_topology_shift,entirely_new,ae,last_value,adjacency_free_guarded,0.2245099450851834,0.1360600525877726,0.3136574823060555,20,19
+mean_over_seeds,point_active,confirmation_topology_shift,previously_examined,ae,last_value,adjacency_free_guarded,0.2329579900592446,0.14704510550246,0.3087737806434447,20,19
+mean_over_seeds,point_active,confirmation_topology_shift,ring5,ae,last_value,adjacency_free_guarded,0.4027721852832842,0.2464005573047099,0.5512883030261974,20,19

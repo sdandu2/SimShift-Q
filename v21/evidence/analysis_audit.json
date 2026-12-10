@@ -1,0 +1,15 @@
+{
+  "archive_sha256": "aefdb4fc69fee3081e4aaa72af26cffe67408e3d15a7aba8e4d7687b2b883c53",
+  "verified_outputs": 16,
+  "physical_seed_aggregation_reproduced": true,
+  "primary_reproduced": true,
+  "topology_risk_ap_auroc_reproduced": true,
+  "reference_lock_sha256": "13a787c269edcf3dd03eb46b2d960cb55d75b81376ad41785fdfd33aef07144f",
+  "plan_sha256": "1997552b4e9c8a43d9d49f6ef0e83832dcdb51db727bf414408992153476c002",
+  "complete_sha256": "1e1ae30cbe4ee327a8791a5103356493b0b8191db49077c357c2b5724646b41f",
+  "source_sha256": {
+    "docs/V17B_FROZEN_EVALUATION.md": "a0bff987d295b852416f0b174995c5b1959bf679fcce3eeab2d0c2f9d466836c",
+    "scripts/run_v17_frozen_evaluation.py": "d9a7f92da94e73dc762d656cb6a956f025fd06b04e07ea1814e117832419b223",
+    "tests/test_v17_frozen_evaluation.py": "6ccf98bda5ec78c3d97f69bbe4f97b9cd26e7f4039bc714e26b8cc22614f4287"
+  }
+}

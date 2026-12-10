@@ -1,0 +1,13 @@
+# V17-B — independent frozen confirmation
+
+Evaluate the exact V17-A plan and completion hashes reported after all 1,248 runs completed. The separately pinned 84-run smoke archive is never part of the primary endpoint. V16-F lock and live feature source are verified before inference and before publishing. Models are loaded from the immutable snapshot, not working results. No fit, selection, calibration, or threshold optimization is performed. Existing outputs are not overwritten.
+
+## Primary endpoint
+
+Guarded adjacency-free model versus last-value persistence, scheduled-active step MAE on all four training-excluded topologies, 20 matched independent physical settings. Each seed's loss is averaged over steps within each run, runs within family, families within physical setting, then losses across seeds 31, 43, 73. Paired differences are bootstrapped with 20,000 draws (seed 31), two-sided percentile interval. Success only if lower endpoint exceeds zero. No ensemble. The full primary cohort is retained regardless of admission, scarcity, or performance. No replacing runs or dropping outliers. Secondary comparisons are unadjusted descriptive analyses.
+
+## Outputs
+
+`results/benchmarks/v17_frozen_confirmation` (smoke suffix `_smoke`): per-seed gzip point, quantile and risk ledgers, physical-setting losses by seed and mean, summaries, paired intervals, fixed risk operating points, primary.json, report and checksummed provenance. Full topology cohort and each graph, previously examined pair and entirely new pair, as well as in-range and physical-shift cohorts. Secondary point bias, all-step MAE, learned and rolling quantile metrics, Brier/log loss and pooled AP/AUROC, raw and V16 threshold operating points. Undefined metrics remain missing. Risk metrics are pooled over overlapping windows within each seed, not independent events. Classifier and regressor loaded from frozen trusted joblib (same environment recommended). Thresholds applied as stored double-precision values with >=. No use of phase or topology label for the guard. Primary decision emitted once in full evaluation, never in smoke. Hashes checked again before atomic publication. If interrupted before publication, rerun unchanged; never modify frozen files.
+
+Run audit, smoke, evaluate, verify with the existing virtual environment. Archive results for V17-C independent review. This study remains a simulated single-service static-routing experiment with uniform optical arms and at most five routers, not a real-world or workload-combination test. No multiple-comparison adjustment for secondary endpoints; seed averages are conditional on the three frozen models.

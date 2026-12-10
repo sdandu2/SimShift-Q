@@ -1,0 +1,3 @@
+# Install after requirements.txt; PyTorch chooses the appropriate CPU/CUDA backend.
+# For a CUDA-enabled build, follow the selector at https://pytorch.org/get-started/locally/
+torch

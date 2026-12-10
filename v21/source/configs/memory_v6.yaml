@@ -1,0 +1,22 @@
+# Notebook 10: evaluate a LOCKED Notebook 09 model, without retraining.
+# Test coherence settings and seeds are fixed before the sensitivity pilot.
+experiment_prefix: n3_memory_v6
+pilot_first_seed: 9800
+pilot_scenarios: 3
+test_first_seed: 10000
+test_scenarios: 12
+design_seed: 20261030
+pilot_coherence_s: [10.0, 0.1, 0.01, 0.001]
+evaluation_coherence_s: [10.0, 0.01, 0.001]
+pilot_delays_ms: [0.3]
+evaluation_delays_ms: [0.1, 0.3, 0.5]
+request_start_ms: [70, 90, 110, 130]
+request_end_ms: [190, 210, 230]
+min_request_duration_ms: 70
+request_memory_size: [3, 4, 5, 6]
+quantum_link_length_km: [1.0, 1.5, 2.0]
+evaluation:
+  bootstrap_repetitions: 2000
+  bootstrap_seed: 31
+output:
+  dataset_name: dataset_v6_memory_shift

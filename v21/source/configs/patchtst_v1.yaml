@@ -1,0 +1,22 @@
+# Target-only, channel-independent PatchTST reference model.
+dataset: data/processed/dataset_v1
+target_column: new_delivered_pairs
+seed: 31
+
+model:
+  patch_length: 4
+  patch_stride: 2
+  d_model: 32
+  n_heads: 4
+  n_layers: 2
+  d_ff: 64
+  dropout: 0.1
+  revin: true
+
+training:
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  batch_size: 32
+  max_epochs: 80
+  patience: 12
+  moving_average_bins: 4

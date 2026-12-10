@@ -1,3 +1,5 @@
+> **Milestone 21:** See the [V21 reproducibility release candidate](v21/README.md) for the final report, independent confirmation, verified source and reproduction instructions. The Phase 1 README below is retained for historical context.
+
 # SimShift-Q
 
 **Forecast Reliability Under Signaling-Delay and Quantum-Memory Shifts**  

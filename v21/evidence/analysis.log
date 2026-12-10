@@ -1,0 +1,25 @@
+{
+  "baseline_mae": 2.3123586309523807,
+  "candidate_mae": 2.083624663380167,
+  "ci_high": 0.30896997170086116,
+  "ci_low": 0.14374829156909283,
+  "gain": 0.22873396757221398,
+  "physical_groups": 20,
+  "relative_gain_pct": 9.89180330898786,
+  "status": "CRITERION_MET",
+  "wins": 19
+}
+V18 OFFLINE VERIFIED: 16 outputs, 3 source files, pinned provenance
+Offline result verification only; no simulator, checkpoint or input archive verification.
+{
+  "baseline_mae": 2.3123586309523807,
+  "candidate_mae": 2.083624663380167,
+  "gain": 0.22873396757221393,
+  "ci_low": 0.14374829156909275,
+  "ci_high": 0.30896997170086105,
+  "physical_groups": 20,
+  "wins": 19,
+  "relative_gain_pct": 9.891803308987859,
+  "status": "CRITERION_MET"
+}
+V17-C ANALYSIS COMPLETE: /tmp/m21/reproduced
